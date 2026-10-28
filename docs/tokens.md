@@ -1,0 +1,37 @@
+# Tokens do design system
+
+`src/theme/tokens.ts` é **gerado**. Nunca edite à mão.
+
+```
+Figma (26vKmcwMdrLsqfRZDWOsfi)  →  design/figma-tokens.json  →  node scripts/generate-tokens.mjs  →  src/theme/tokens.ts
+```
+
+## Como atualizar
+1. Mude o token **no Figma** (nunca só no código).
+2. Reexporte as coleções para `design/figma-tokens.json` (Color Primitives, Color Tokens, Spacing, Radius, Grid e text styles). Peça ao Claude com o Figma MCP: "reexporte os tokens do Figma para design/figma-tokens.json".
+3. Rode `node scripts/generate-tokens.mjs` e commite o JSON + o `tokens.ts`.
+
+## Como usar
+```tsx
+import { useTheme } from '@/theme';
+
+const { colors, spacing, radius, typography } = useTheme();
+<View style={{ backgroundColor: colors.background.surface1, padding: spacing[16], borderRadius: radius[12] }}>
+  <Text style={[typography.heading.md, { color: colors.text.primary }]}>Treino de hoje</Text>
+</View>
+```
+
+- Só tokens **semânticos** de cor são exportados (`background`, `accent`, `text`, `border`, `feedback`). Os primitivos (Volt, Obsidian, Ink) ficam de fora de propósito.
+- `spacing`, `radius`: `spacing[16]`, `radius[12]`, `radius.full`, `radius.none`.
+- Cores com transparência vêm em hex de 8 dígitos (`#RRGGBBAA`), que o React Native aceita.
+- `lineHeight` e `letterSpacing` já estão convertidos de % (Figma) para px (React Native).
+
+## Decisões e limpeza feitas no Figma (28/10/2026)
+- **Text styles são a fonte da verdade da tipografia.** A coleção `Text Variables` foi alinhada a eles (o modo Mobile não diverge mais) e a coluna "Mobile" da documentação de Typography também. As telas só usam Heading, Body e Label; Display e Numeric ainda não aparecem em tela.
+- `Units typography/400` corrigido de 0 para 400; `radius o` renomeado para `radius 0`; nomes com espaço duplo limpos.
+- Coleções antigas `Colors neutrals` e `Text` removidas. Os 5 divisores das telas que usavam `gray/Neutral 800` agora usam `border/default`; a paleta antiga foi para a página Archive.
+- Sem token de hover: em mobile basta `accent.pressed`.
+- Sem effect styles (sombras): intencional em dark UI; não improvisar.
+
+## Pendência conhecida
+- **42% dos textos das telas (318 de 751) não usam text style** e têm fonte/tamanho fixos — os mais comuns: DM Sans SemiBold 14 (92×), Barlow Condensed Bold 16 (53×), DM Sans SemiBold 10/15/12. Ao implementar, **mapeie para o style mais próximo e sinalize** em vez de criar tamanho novo no código; o ideal é criar/aplicar os styles que faltam no Figma.

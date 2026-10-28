@@ -1,0 +1,38 @@
+---
+description: Contexto, stack e convenções gerais do BioFlow Wellness (Expo / React Native)
+alwaysApply: true
+---
+
+# BioFlow Wellness — regras do projeto
+
+Hub mobile onde treinadores criam espaços white-label e prescrevem treinos em vídeo que alunos executam **offline**. Leia `docs/PRD-v1.md` antes de planejar qualquer feature.
+
+## Stack
+- Expo (development builds) + TypeScript **estrito** + expo-router.
+- Supabase (Auth, Postgres/RLS, Storage). Schema em `supabase/migrations/`.
+- Zod para validação; Zustand só para estado efêmero de UI.
+- **Confirme a versão estável atual** de qualquer pacote antes de instalar. Não fixe versões de memória.
+
+## Convenções
+- Textos de UI em **português (pt-BR)**; código, nomes e comentários em **inglês**.
+- Componentes em `src/components/<Nome>/` com `index.ts`, `<Nome>.tsx` e tipos das props. Um componente por pasta.
+- Funções e hooks pequenos e tipados; sem `any`. Sem `console.log` em código final.
+- Imports absolutos (`@/…`), nunca `../../..`.
+- Não adicione dependência nova sem justificar em uma linha no PR/commit.
+
+## Navegação (decisão de design — não quebrar)
+- **Nav Bar só em telas raiz** (aluno: Home · Progresso · Perfil; treinador: Início · Biblioteca · Alunos · Gestão). Use `(tabs)` do expo-router.
+- Fluxos lineares e telas de detalhe usam **Header com voltar** em `Stack`, sem Nav Bar.
+- Dois headers distintos: `Header` (task-flow, com voltar) e `RootHeader` (raiz, com sino de notificação, sem voltar).
+
+## Princípios de produto que viram regra de código
+- **Nada de "tudo opcional".** Campos que alimentam decisão (nome do treino, carga, esforço) são obrigatórios no schema Zod **e** no banco. Não afrouxe validação para "destravar" uma tela.
+- **Loop fechado.** Toda atribuição tem status rastreável (`sent → delivered → viewed → started → completed`). Nunca engula erro de envio silenciosamente: mostre estado "aguardando conexão" ou erro com ação.
+- **Estados vazios, de erro e de carregamento são obrigatórios** em toda tela com dados — nunca deixe área em branco sem mensagem e ação.
+- Não use modal que bloqueie conteúdo antes de o usuário ver o que ele vai fazer (ex.: lista de exercícios).
+- Timer de exercício vive **dentro** do Exercise Card ativo; nunca como elemento solto na tela.
+
+## Ao implementar uma tela a partir do Figma
+1. Use o Figma MCP (`get_design_context`) no node da tela; trate a saída como **referência**, não como código final.
+2. Monte a tela **somente com componentes de `src/components`**. Se faltar componente, crie-o primeiro (com tokens), depois use.
+3. Compare com `get_screenshot` ao final.

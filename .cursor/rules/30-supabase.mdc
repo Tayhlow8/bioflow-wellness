@@ -1,0 +1,29 @@
+---
+description: Regras de Supabase, RLS, migrations e segurança de dados
+globs: ["supabase/**", "src/lib/supabase*", "src/data/**"]
+alwaysApply: false
+---
+
+# Supabase
+
+## Migrations
+- Todo ajuste de schema é uma **nova migration** em `supabase/migrations/` (nunca edite uma já aplicada). Nomeie `NNNN_descricao.sql`.
+- Toda tabela nova: RLS **ligada** no mesmo arquivo, com `id uuid`, `updated_at`, `deleted_at` e trigger de `updated_at`.
+- Antes de propor policy, explique em uma linha **quem** pode ler/escrever e por quê.
+
+## Modelo de acesso (resumo)
+- Multi-tenant por `space_id`. Papéis em `space_members`: `trainer` | `client`.
+- Funções `security definer` (`is_space_member`, `is_space_trainer`, `client_has_workout`, `client_has_exercise`) evitam recursão de RLS — reuse, não duplique.
+- Aluno só lê treinos/exercícios **atribuídos a ele**; treinador lê/escreve tudo do espaço; aluno só escreve suas próprias sessões/logs.
+- Criação de espaço e aceite de convite **só** por RPC (`create_space`, `accept_invite`). Não abra INSERT direto em `space_members`.
+- A tela de convite usa `invite_preview(token)` (acessível a `anon`). Não exponha mais campos do que ela já retorna.
+
+## Segurança
+- A chave `service_role` **nunca** vai para o app nem para o repositório. O app usa só a chave anon + sessão do usuário.
+- Segredos em variáveis de ambiente (`EXPO_PUBLIC_*` só para valores públicos como URL e anon key).
+- Buckets são **privados**; use URLs assinadas. Não torne bucket público para "resolver" um bug.
+- Dados de saúde e vídeos de alunos: tratar como dados pessoais (LGPD). Não registre conteúdo de vídeo, cargas ou comentários em logs.
+
+## Cliente
+- Um único módulo de cliente Supabase em `src/lib/supabase.ts`. Tipos gerados do schema (`supabase gen types`) em `src/lib/database.types.ts` — regenere após cada migration.
+- Erros do Supabase são tratados e traduzidos para mensagens de UI em pt-BR; nunca mostre mensagem crua do servidor.

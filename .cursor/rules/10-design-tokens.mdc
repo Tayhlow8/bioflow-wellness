@@ -1,0 +1,41 @@
+---
+description: Design tokens, tema white-label e regras de estilo — aplicar em qualquer UI
+globs: ["src/**/*.tsx", "src/theme/**", "app/**/*.tsx"]
+alwaysApply: false
+---
+
+# Design tokens e tema
+
+## Regra de ouro
+**Nunca** use hex, rgb, tamanho de fonte, fonte, espaçamento ou raio "crus" em componentes ou telas. Tudo vem de `@/theme` (gerado do Tokens Studio).
+
+```ts
+// ❌ errado
+<View style={{ backgroundColor: '#C8FF57', padding: 16 }} />
+// ✅ certo
+const { colors, spacing } = useTheme();
+<View style={{ backgroundColor: colors.accent.default, padding: spacing[16] }} />
+```
+
+## Fundação do DS (dark-only)
+- Fundo base: `background/obsidian`. Superfícies: `surface/*`.
+- Destaque primário: Volt `#C8FF57` → `accent/default`. Texto secundário: `text/secondary` (baseado em `ink/200`).
+- Tipografia: **Barlow Condensed Bold** para títulos/display; **DM Sans** para corpo e rótulos. Carregue as fontes via `expo-font` antes de renderizar.
+- Sistema **somente escuro**. Não crie modo claro.
+
+## `src/theme/tokens.ts` é gerado
+- Não edite à mão. Fluxo: Figma → `design/figma-tokens.json` → `node scripts/generate-tokens.mjs` → `tokens.ts` (ver `docs/tokens.md`). Se um token faltar, adicione no Figma e regere; não invente no código.
+- API: `useTheme()` devolve `colors` (só semânticos: `background`, `accent`, `text`, `border`, `feedback`), `spacing[16]`, `radius[12]` / `radius.full`, `typography.heading.md` etc. Primitivos de cor não são exportados — não os recrie.
+- Mobile não tem hover: use `accent.pressed` para estado pressionado.
+- Sem sombras no DS (não há effect styles): não adicione `shadow*`/`elevation` por conta própria.
+
+## White-label por espaço
+- **v1: o treinador NÃO escolhe cores.** A única personalização do espaço é a foto/logo (`spaces.logo_path`). O tema é fixo; não crie override de token por espaço.
+- Não adicione `accent_color` ao schema nem ao tema sem pedido explícito.
+- Hover/Pressed de elementos preenchidos em cor viva **não usam glow**: use degraus de preenchimento ao longo da rampa de brilho. Foco usa wrapper estrutural de duas camadas (anel externo + conteúdo).
+
+## Componentes
+- Reuse os componentes do DS: Button (Primary/Secondary/Ghost × tamanhos × estados), Badge (apenas informativo), Text Input (foco, hint, ícone), Pillar Card, Exercise Card (Concluído/Próximo/Ativo), List Row (Toggle/Chevron/Valor+Chevron), Avatar (Foto/Iniciais), Header e RootHeader, Nav Bar Cliente/Treinador, Stepper, Notification Bell.
+- Nomes de props em inglês no código, espelhando as propriedades do Figma (ex.: "Aba Ativa" → `activeTab`).
+- Todo componente tem estados explícitos (default, pressed, disabled, focus quando aplicável) e área de toque mínima de 44×44.
+- Acessibilidade: `accessibilityRole`, `accessibilityLabel` e `accessibilityState` em controles interativos; valores de slider/seleção sempre visíveis em texto.

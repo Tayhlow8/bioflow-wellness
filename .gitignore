@@ -1,0 +1,30 @@
+# dependências
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# builds nativos
+ios/
+android/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Supabase local
+supabase/.branches/
+supabase/.temp/
+
+# ambiente e segredos
+.env
+.env*.local
+
+# sistema / editor
+.DS_Store
+Thumbs.db
+*.log

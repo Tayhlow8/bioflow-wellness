@@ -1,0 +1,36 @@
+---
+description: Regras de offline-first, sync, fila de saída e vídeo
+globs: ["src/data/**", "src/features/**", "src/lib/**"]
+alwaysApply: false
+---
+
+# Offline-first
+
+O app **precisa funcionar sem rede**. A nuvem é consequência, não pré-requisito.
+
+## Contrato de dados
+- Leia **sempre** do banco local; nunca dependa de uma chamada de rede para renderizar uma tela.
+- Escreva **sempre** primeiro no banco local e entre na **fila de saída (outbox)**; a sincronização acontece em segundo plano.
+- Ids são **uuid gerados no cliente** (`crypto.randomUUID()` ou equivalente), nunca esperados do servidor.
+- Toda entidade sincronizável tem `updated_at` e `deleted_at`. **Nunca** faça DELETE físico: marque `deleted_at`.
+- Conflito: last-write-wins por linha via `updated_at`. `workout_sessions` e `exercise_logs` só são escritos pelo aluno dono.
+- Mutações são **idempotentes** (reenviar a mesma operação não duplica nem corrompe).
+
+## Comportamento esperado
+- Aluno executa, avalia e conclui um treino inteiro em modo avião. O status sobe ao reconectar.
+- Treinador cria/edita biblioteca e treinos offline. **Enviar** a um aluno exige rede: sem rede, a UI mostra "aguardando conexão" e mantém na fila — nunca descarta.
+- Mostre o estado de sync de forma consistente: `offline`, `sincronizando`, `pendente`, `erro`, `sincronizado` (telas O1–O5 do Figma). Erro de sync sempre tem ação (tentar de novo) e nunca é silencioso.
+
+## Motor de sync
+- Decisão pendente (ADR `docs/adr/0001-sync-engine.md`): PowerSync + expo-sqlite vs WatermelonDB. **Não escolha por conta própria**: se a ADR não existir, pare e pergunte.
+- Isole o motor atrás de repositórios em `src/data/` (`workoutRepo`, `assignmentRepo`, …). Telas e hooks **não** importam o motor nem o cliente Supabase diretamente.
+
+## Vídeo
+- Aluno: baixar vídeos dos treinos atribuídos com `expo-file-system`; respeitar limite de espaço e expiração; a UI mostra se o vídeo está disponível offline.
+- Treinador: upload em segundo plano com retomada; `video_pending = true` ("gravar depois") é um estado válido de exercício.
+- Defina limites de duração e tamanho por vídeo e comprima no dispositivo antes do upload.
+- Caminho no Storage: `{space_id}/...`; feedback do aluno: `{space_id}/{client_id}/...` (as policies dependem disso).
+
+## Testes mínimos para qualquer feature com dados
+- Funciona com rede → perde rede no meio → reconecta, sem perda e sem duplicata.
+- Reenvio da mesma operação é inofensivo.
