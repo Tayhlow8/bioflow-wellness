@@ -1,3 +1,4 @@
+import { StyleSheet } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import { useTheme } from '@/theme';
 import { icons, type IconName } from './icons.generated';
@@ -27,6 +28,14 @@ export function Icon({ name, size = 24, color }: IconProps) {
       width={size}
       height={size}
       color={color ?? colors.text.primary}
+      style={styles.icon}
     />
   );
 }
+
+const styles = StyleSheet.create({
+  // Icons keep their size inside rows: on web the <svg> would otherwise shrink to 0 in a tight flex row.
+  icon: {
+    flexShrink: 0,
+  },
+});

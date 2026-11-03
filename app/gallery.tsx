@@ -5,6 +5,7 @@ import { Badge, type BadgeColor, type BadgeVariant } from '@/components/Badge';
 import { Button, type ButtonSize, type ButtonVariant } from '@/components/Button';
 import { Icon, ICON_NAMES } from '@/components/Icon';
 import { IconButton, type IconButtonSize } from '@/components/IconButton';
+import { TextInput, type TextInputSize } from '@/components/TextInput';
 import { useTheme } from '@/theme';
 
 const VARIANTS: { value: ButtonVariant; title: string }[] = [
@@ -33,14 +34,32 @@ const BADGE_VARIANTS: { value: BadgeVariant; title: string }[] = [
 
 const BADGE_COLORS: BadgeColor[] = ['neutral', 'accent', 'danger', 'success', 'warning'];
 
+const INPUT_STATES: { key: string; title: string; value?: string; error?: boolean; disabled?: boolean }[] = [
+  { key: 'default', title: 'Default' },
+  { key: 'filled', title: 'Filled', value: 'Placeholder' },
+  { key: 'error', title: 'Error', error: true },
+  { key: 'disabled', title: 'Disabled', disabled: true },
+];
+
 const ICON_BUTTON_STATES: { key: string; title: string; disabled?: boolean }[] = [
   { key: 'default', title: 'Default' },
   { key: 'disabled', title: 'Disabled', disabled: true },
 ];
 
 export default function GalleryScreen() {
-  const { colors, spacing, typography } = useTheme();
+  const { colors, spacing, typography, grid } = useTheme();
   const [lastPressed, setLastPressed] = useState<string | null>(null);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('treino123');
+
+  // Figma widths come from the mobile grid: Large = 4 columns, Medium = 3, Small = 2 + one gutter.
+  const span = (columns: number) =>
+    columns * grid.mobile.columnWidth + (columns - 1) * grid.mobile.gutter;
+  const inputWidth: Record<TextInputSize, number> = {
+    large: span(4),
+    medium: span(3),
+    small: span(2) + grid.mobile.gutter,
+  };
 
   const caption = [typography.label.md, { color: colors.text.secondary }];
   const sectionTitle = [typography.heading.md, { color: colors.text.primary }];
@@ -127,6 +146,56 @@ export default function GalleryScreen() {
               ))}
             </View>
           ))}
+        </View>
+
+        {/* Text Input */}
+        <View style={{ gap: spacing[24] }}>
+          <Text style={sectionTitle}>Text Input</Text>
+          <Text style={[typography.body.sm, { color: colors.text.secondary }]}>
+            Toque num campo para ver o Focus.
+          </Text>
+          {(['large', 'medium', 'small'] as const).map((size) => (
+            <View key={size} style={{ gap: spacing[16] }}>
+              <Text style={groupTitle}>{size.charAt(0).toUpperCase() + size.slice(1)}</Text>
+              {INPUT_STATES.map((state) => (
+                <View key={state.key} style={{ gap: spacing[8], width: inputWidth[size] }}>
+                  <Text style={caption}>{state.title.toUpperCase()}</Text>
+                  <TextInput
+                    size={size}
+                    label="Label"
+                    optional
+                    required
+                    hint="Hint Text"
+                    placeholder="Placeholder"
+                    leftIcon="lock"
+                    rightIcon="eye"
+                    defaultValue={state.value}
+                    error={state.error}
+                    disabled={state.disabled}
+                  />
+                </View>
+              ))}
+            </View>
+          ))}
+          <View style={{ gap: spacing[16], width: inputWidth.large }}>
+            <Text style={caption}>EXEMPLOS</Text>
+            <TextInput
+              label="E-mail"
+              placeholder="seu@email.com"
+              keyboardType="email-address"
+              autoCapitalize="none"
+              value={email}
+              onChangeText={setEmail}
+            />
+            <TextInput
+              label="Senha"
+              required
+              hint="Mínimo de 8 caracteres"
+              secureTextEntry
+              value={password}
+              onChangeText={setPassword}
+            />
+          </View>
         </View>
 
         {/* Badge */}

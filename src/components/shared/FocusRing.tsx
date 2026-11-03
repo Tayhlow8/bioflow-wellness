@@ -4,25 +4,41 @@ import { BORDER_WIDTH } from './surface';
 
 // Focus = two-layer structure from Figma: 2px accent ring, 3px gap, then the surface.
 // Drawn as an overlay so focusing never shifts the layout.
-const FOCUS_RING_GAP = 3;
+export const FOCUS_RING_GAP = 3;
 const FOCUS_RING_WIDTH = 2;
-const FOCUS_RING_OFFSET = -(BORDER_WIDTH + FOCUS_RING_GAP + FOCUS_RING_WIDTH);
 
-export function FocusRing({ visible }: { visible: boolean }) {
+type FocusRingProps = {
+  visible: boolean;
+  /** Border width of the control the ring wraps (Button/IconButton: 1, TextInput: 1.5). */
+  controlBorderWidth?: number;
+  /** Outer radius of the ring. Defaults to fully rounded. */
+  borderRadius?: number;
+};
+
+export function FocusRing({ visible, controlBorderWidth = BORDER_WIDTH, borderRadius }: FocusRingProps) {
   const { colors, radius } = useTheme();
   if (!visible) return null;
+  const offset = -(controlBorderWidth + FOCUS_RING_GAP + FOCUS_RING_WIDTH);
   return (
-    <View style={[styles.ring, { borderRadius: radius.full, borderColor: colors.accent.default }]} />
+    <View
+      style={[
+        styles.ring,
+        {
+          top: offset,
+          right: offset,
+          bottom: offset,
+          left: offset,
+          borderRadius: borderRadius ?? radius.full,
+          borderColor: colors.accent.default,
+        },
+      ]}
+    />
   );
 }
 
 const styles = StyleSheet.create({
   ring: {
     position: 'absolute',
-    top: FOCUS_RING_OFFSET,
-    right: FOCUS_RING_OFFSET,
-    bottom: FOCUS_RING_OFFSET,
-    left: FOCUS_RING_OFFSET,
     borderWidth: FOCUS_RING_WIDTH,
     pointerEvents: 'none',
   },
