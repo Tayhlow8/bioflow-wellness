@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Avatar, type AvatarSize } from '@/components/Avatar';
 import { Badge, type BadgeColor, type BadgeVariant } from '@/components/Badge';
 import { Button, type ButtonSize, type ButtonVariant } from '@/components/Button';
+import { EditBadge } from '@/components/EditBadge';
 import { Icon, ICON_NAMES } from '@/components/Icon';
 import { IconButton, type IconButtonSize } from '@/components/IconButton';
 import { TextInput, type TextInputSize } from '@/components/TextInput';
@@ -40,6 +42,11 @@ const INPUT_STATES: { key: string; title: string; value?: string; error?: boolea
   { key: 'error', title: 'Error', error: true },
   { key: 'disabled', title: 'Disabled', disabled: true },
 ];
+
+const AVATAR_SIZES: AvatarSize[] = ['xsmall', 'small', 'medium', 'large'];
+
+// Sample photo for the gallery only (the app icon), so no real person's photo ships with the repo.
+const SAMPLE_PHOTO = require('../assets/images/icon.png');
 
 const ICON_BUTTON_STATES: { key: string; title: string; disabled?: boolean }[] = [
   { key: 'default', title: 'Default' },
@@ -226,6 +233,36 @@ export default function GalleryScreen() {
           </View>
         </View>
 
+        {/* Avatar + Edit Badge */}
+        <View style={{ gap: spacing[24] }}>
+          <Text style={sectionTitle}>Avatar</Text>
+          {(['photo', 'initials'] as const).map((kind) => (
+            <View key={kind} style={{ gap: spacing[8] }}>
+              <Text style={caption}>{kind === 'photo' ? 'FOTO' : 'INICIAIS'}</Text>
+              <View style={[styles.row, { gap: spacing[24] }]}>
+                {AVATAR_SIZES.map((size) => (
+                  <Avatar
+                    key={size}
+                    name="Marina Souza"
+                    size={size}
+                    photo={kind === 'photo' ? SAMPLE_PHOTO : undefined}
+                  />
+                ))}
+              </View>
+            </View>
+          ))}
+          <View style={{ gap: spacing[8] }}>
+            <Text style={caption}>EDIT BADGE</Text>
+            <View style={[styles.row, { gap: spacing[24] }]}>
+              <EditBadge />
+              <View>
+                <Avatar name="Marina Souza" size="large" />
+                <EditBadge style={styles.editOnAvatar} />
+              </View>
+            </View>
+          </View>
+        </View>
+
         {/* Icons */}
         <View style={{ gap: spacing[16] }}>
           <Text style={sectionTitle}>Ícones</Text>
@@ -254,5 +291,10 @@ const styles = StyleSheet.create({
   },
   iconCell: {
     alignItems: 'center',
+  },
+  editOnAvatar: {
+    position: 'absolute',
+    right: 0,
+    bottom: 0,
   },
 });

@@ -76,6 +76,7 @@
     { "name": "Label/lg",    "family": "DM Sans",          "style": "SemiBold",  "size": 13, "lineHeightPercent": 130, "letterSpacingPercent": 8 },
     { "name": "Label/md",    "family": "DM Sans",          "style": "SemiBold",  "size": 11, "lineHeightPercent": 130, "letterSpacingPercent": 10 },
     { "name": "Label/sm",    "family": "DM Sans",          "style": "SemiBold",  "size": 10, "lineHeightPercent": 130, "letterSpacingPercent": 12 },
+    { "name": "Label/xs",    "family": "DM Sans",          "style": "SemiBold",  "size": 9,  "lineHeightPercent": 130, "letterSpacingPercent": 12 },
     { "name": "Button/lg",   "family": "Barlow Condensed", "style": "Bold",      "size": 16, "lineHeightPercent": null, "letterSpacingPercent": 4 },
     { "name": "Button/md",   "family": "Barlow Condensed", "style": "Bold",      "size": 15, "lineHeightPercent": null, "letterSpacingPercent": 4 },
     { "name": "Button/sm",   "family": "Barlow Condensed", "style": "Bold",      "size": 13, "lineHeightPercent": null, "letterSpacingPercent": 4 },

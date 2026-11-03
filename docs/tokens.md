@@ -41,5 +41,8 @@ const { colors, spacing, radius, typography } = useTheme();
 - Cores renomeadas por função: Purple→Accent, Red→Danger, Green→Success, Yellow→Warning, Gray→Neutral. Blue foi removido (era igual ao Gray; o único uso, o badge "Online" da tela de consulta, virou Neutral sem mudar o visual).
 - Ícones do Badge desligados por padrão.
 
+## Avatar (03/11/2026)
+- As iniciais do Avatar não usavam text style em 3 dos 4 tamanhos. Agora: XSmall e Medium → `Label/sm`, Large → `Label/md` (tracking 10% em vez de 12%, diferença de 0,2px) e Small → novo `Label/xs` (DM Sans SemiBold 9, 130%, 12%). No código: `typography.label.xs`.
+
 ## Pendência conhecida
 - **42% dos textos das telas (318 de 751) não usam text style** e têm fonte/tamanho fixos — os mais comuns: DM Sans SemiBold 14 (92×), Barlow Condensed Bold 16 (53×), DM Sans SemiBold 10/15/12. Ao implementar, **mapeie para o style mais próximo e sinalize** em vez de criar tamanho novo no código; o ideal é criar/aplicar os styles que faltam no Figma.

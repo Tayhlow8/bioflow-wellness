@@ -184,6 +184,12 @@ export const typography = {
       lineHeight: 13,
       letterSpacing: 1.2,
     },
+    xs: {
+      fontFamily: "DMSans_600SemiBold",
+      fontSize: 9,
+      lineHeight: 12,
+      letterSpacing: 1.08,
+    },
   },
   button: {
     lg: {
