@@ -1,7 +1,7 @@
 /* eslint-disable */
 // ───────────────────────────────────────────────────────────────
 // ARQUIVO GERADO — não edite à mão.
-// Fonte: design/figma-tokens.json (Figma 26vKmcwMdrLsqfRZDWOsfi, exportado em 2026-10-28)
+// Fonte: design/figma-tokens.json (Figma 26vKmcwMdrLsqfRZDWOsfi, exportado em 2026-10-29)
 // Regerar: node scripts/generate-tokens.mjs
 // ───────────────────────────────────────────────────────────────
 
@@ -181,6 +181,23 @@ export const typography = {
       fontSize: 10,
       lineHeight: 13,
       letterSpacing: 1.2,
+    },
+  },
+  button: {
+    lg: {
+      fontFamily: "BarlowCondensed_700Bold",
+      fontSize: 16,
+      letterSpacing: 0.64,
+    },
+    md: {
+      fontFamily: "BarlowCondensed_700Bold",
+      fontSize: 15,
+      letterSpacing: 0.6,
+    },
+    sm: {
+      fontFamily: "BarlowCondensed_700Bold",
+      fontSize: 13,
+      letterSpacing: 0.52,
     },
   },
   numeric: {

@@ -1,7 +1,7 @@
 {
   "source": {
     "figmaFileKey": "26vKmcwMdrLsqfRZDWOsfi",
-    "exportedAt": "2026-10-28",
+    "exportedAt": "2026-10-29",
     "note": "Snapshot do Figma (coleções Color Primitives, Color Tokens, Spacing, Radius, Grid e text styles). Para atualizar: reexporte do Figma e rode `node scripts/generate-tokens.mjs`."
   },
   "colorPrimitives": {
@@ -76,6 +76,9 @@
     { "name": "Label/lg",    "family": "DM Sans",          "style": "SemiBold",  "size": 13, "lineHeightPercent": 130, "letterSpacingPercent": 8 },
     { "name": "Label/md",    "family": "DM Sans",          "style": "SemiBold",  "size": 11, "lineHeightPercent": 130, "letterSpacingPercent": 10 },
     { "name": "Label/sm",    "family": "DM Sans",          "style": "SemiBold",  "size": 10, "lineHeightPercent": 130, "letterSpacingPercent": 12 },
+    { "name": "Button/lg",   "family": "Barlow Condensed", "style": "Bold",      "size": 16, "lineHeightPercent": null, "letterSpacingPercent": 4 },
+    { "name": "Button/md",   "family": "Barlow Condensed", "style": "Bold",      "size": 15, "lineHeightPercent": null, "letterSpacingPercent": 4 },
+    { "name": "Button/sm",   "family": "Barlow Condensed", "style": "Bold",      "size": 13, "lineHeightPercent": null, "letterSpacingPercent": 4 },
     { "name": "Numeric/xl",  "family": "Barlow Condensed", "style": "Bold",      "size": 40, "lineHeightPercent": null, "letterSpacingPercent": 0 },
     { "name": "Numeric/lg",  "family": "Barlow Condensed", "style": "Bold",      "size": 28, "lineHeightPercent": null, "letterSpacingPercent": 0 },
     { "name": "Numeric/md",  "family": "Barlow Condensed", "style": "Bold",      "size": 20, "lineHeightPercent": null, "letterSpacingPercent": 0 }

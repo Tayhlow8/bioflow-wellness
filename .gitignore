@@ -6,10 +6,13 @@ node_modules/
 dist/
 web-build/
 expo-env.d.ts
+.metro-health-check*
+*.tsbuildinfo
 
 # builds nativos
 ios/
 android/
+.kotlin/
 *.jks
 *.p8
 *.p12
@@ -24,7 +27,13 @@ supabase/.temp/
 .env
 .env*.local
 
+# logs
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.log
+
 # sistema / editor
 .DS_Store
 Thumbs.db
-*.log
+*.pem
