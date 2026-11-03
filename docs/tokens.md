@@ -36,5 +36,10 @@ const { colors, spacing, radius, typography } = useTheme();
 ## Button (29/10/2026)
 - Criados no Figma os text styles `Button/lg`, `Button/md` e `Button/sm` (Barlow Condensed Bold 16/15/13, altura de linha automática, tracking 4%) e aplicados aos 45 rótulos do componente Button. Sem mudança visual: os valores já eram esses, só não estavam num style. No código: `typography.button.lg|md|sm`.
 
+## Badge (03/11/2026)
+- O Badge estava ligado a variáveis da biblioteca antiga (Padding, Gaps, Units remotas). Agora usa só tokens do BioFlow. Para manter o visual idêntico, entraram dois tokens novos: `radius 6` (cantos do Badge) e `spacing-2` (laterais do Badge Small). No código: `radius[6]` e `spacing[2]`.
+- Cores renomeadas por função: Purple→Accent, Red→Danger, Green→Success, Yellow→Warning, Gray→Neutral. Blue foi removido (era igual ao Gray; o único uso, o badge "Online" da tela de consulta, virou Neutral sem mudar o visual).
+- Ícones do Badge desligados por padrão.
+
 ## Pendência conhecida
 - **42% dos textos das telas (318 de 751) não usam text style** e têm fonte/tamanho fixos — os mais comuns: DM Sans SemiBold 14 (92×), Barlow Condensed Bold 16 (53×), DM Sans SemiBold 10/15/12. Ao implementar, **mapeie para o style mais próximo e sinalize** em vez de criar tamanho novo no código; o ideal é criar/aplicar os styles que faltam no Figma.

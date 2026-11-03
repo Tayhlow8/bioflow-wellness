@@ -1,7 +1,7 @@
 {
   "source": {
     "figmaFileKey": "26vKmcwMdrLsqfRZDWOsfi",
-    "exportedAt": "2026-10-29",
+    "exportedAt": "2026-11-03",
     "note": "Snapshot do Figma (coleções Color Primitives, Color Tokens, Spacing, Radius, Grid e text styles). Para atualizar: reexporte do Figma e rode `node scripts/generate-tokens.mjs`."
   },
   "colorPrimitives": {
@@ -48,11 +48,11 @@
     "feedback/warning-subtle": "status/warning-ghost"
   },
   "spacing": {
-    "none": 0, "4": 4, "8": 8, "12": 12, "16": 16, "20": 20, "24": 24, "28": 28,
+    "none": 0, "2": 2, "4": 4, "8": 8, "12": 12, "16": 16, "20": 20, "24": 24, "28": 28,
     "32": 32, "36": 36, "40": 40, "44": 44, "48": 48, "52": 52, "56": 56, "60": 60, "64": 64
   },
   "radius": {
-    "none": 0, "4": 4, "8": 8, "12": 12, "16": 16, "20": 20, "24": 24, "28": 28,
+    "none": 0, "4": 4, "6": 6, "8": 8, "12": 12, "16": 16, "20": 20, "24": 24, "28": 28,
     "32": 32, "36": 36, "40": 40, "full": 999
   },
   "grid": {

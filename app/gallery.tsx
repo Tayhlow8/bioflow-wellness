@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Badge, type BadgeColor, type BadgeVariant } from '@/components/Badge';
 import { Button, type ButtonSize, type ButtonVariant } from '@/components/Button';
 import { Icon, ICON_NAMES } from '@/components/Icon';
 import { IconButton, type IconButtonSize } from '@/components/IconButton';
@@ -23,6 +24,14 @@ const BUTTON_STATES: { key: string; title: string; disabled?: boolean; loading?:
   { key: 'disabled', title: 'Disabled', disabled: true },
   { key: 'loading', title: 'Loading', loading: true },
 ];
+
+const BADGE_VARIANTS: { value: BadgeVariant; title: string }[] = [
+  { value: 'strong', title: 'Strong' },
+  { value: 'fill', title: 'Fill' },
+  { value: 'border', title: 'Border' },
+];
+
+const BADGE_COLORS: BadgeColor[] = ['neutral', 'accent', 'danger', 'success', 'warning'];
 
 const ICON_BUTTON_STATES: { key: string; title: string; disabled?: boolean }[] = [
   { key: 'default', title: 'Default' },
@@ -118,6 +127,34 @@ export default function GalleryScreen() {
               ))}
             </View>
           ))}
+        </View>
+
+        {/* Badge */}
+        <View style={{ gap: spacing[24] }}>
+          <Text style={sectionTitle}>Badge</Text>
+          {BADGE_VARIANTS.map((variant) => (
+            <View key={variant.value} style={{ gap: spacing[12] }}>
+              <Text style={groupTitle}>{variant.title}</Text>
+              {(['medium', 'small'] as const).map((size) => (
+                <View key={size} style={{ gap: spacing[8] }}>
+                  <Text style={caption}>{size.toUpperCase()}</Text>
+                  <View style={[styles.row, { gap: spacing[8] }]}>
+                    {BADGE_COLORS.map((color) => (
+                      <Badge key={color} label="Badge" color={color} variant={variant.value} size={size} />
+                    ))}
+                  </View>
+                </View>
+              ))}
+            </View>
+          ))}
+          <View style={{ gap: spacing[8] }}>
+            <Text style={caption}>EXEMPLOS</Text>
+            <View style={[styles.row, { gap: spacing[8] }]}>
+              <Badge label="Em andamento" color="accent" variant="fill" size="small" />
+              <Badge label="Em andamento" variant="border" size="small" />
+              <Badge label="Concluído" color="success" variant="fill" leadingIcon="check" />
+            </View>
+          </View>
         </View>
 
         {/* Icons */}

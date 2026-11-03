@@ -1,7 +1,7 @@
 /* eslint-disable */
 // ───────────────────────────────────────────────────────────────
 // ARQUIVO GERADO — não edite à mão.
-// Fonte: design/figma-tokens.json (Figma 26vKmcwMdrLsqfRZDWOsfi, exportado em 2026-10-29)
+// Fonte: design/figma-tokens.json (Figma 26vKmcwMdrLsqfRZDWOsfi, exportado em 2026-11-03)
 // Regerar: node scripts/generate-tokens.mjs
 // ───────────────────────────────────────────────────────────────
 
@@ -39,6 +39,7 @@ export const colors = {
 } as const;
 
 export const spacing = {
+  "2": 2,
   "4": 4,
   "8": 8,
   "12": 12,
@@ -60,6 +61,7 @@ export const spacing = {
 
 export const radius = {
   "4": 4,
+  "6": 6,
   "8": 8,
   "12": 12,
   "16": 16,
