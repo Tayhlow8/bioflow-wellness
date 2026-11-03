@@ -34,6 +34,11 @@ const { colors, spacing } = useTheme();
 - Não adicione `accent_color` ao schema nem ao tema sem pedido explícito.
 - Hover/Pressed de elementos preenchidos em cor viva **não usam glow**: use degraus de preenchimento ao longo da rampa de brilho. Foco usa wrapper estrutural de duas camadas (anel externo + conteúdo).
 
+## Ícones
+- Use **sempre** `<Icon name=… />` de `@/components/Icon` (gerado do Figma, ver `docs/icons.md`). Não instale nem use bibliotecas de ícones.
+- Cor do ícone sempre por token (`color={colors.text.primary}`); tamanho pelo slot do Figma (24, 20, 18, 14).
+- Botão só com ícone = `IconButton`, com `accessibilityLabel` obrigatório.
+
 ## Componentes
 - Reuse os componentes do DS: Button (Primary/Secondary/Ghost × tamanhos × estados), Badge (apenas informativo), Text Input (foco, hint, ícone), Pillar Card, Exercise Card (Concluído/Próximo/Ativo), List Row (Toggle/Chevron/Valor+Chevron), Avatar (Foto/Iniciais), Header e RootHeader, Nav Bar Cliente/Treinador, Stepper, Notification Bell.
 - Nomes de props em inglês no código, espelhando as propriedades do Figma (ex.: "Aba Ativa" → `activeTab`).

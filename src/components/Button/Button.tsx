@@ -8,12 +8,19 @@ import {
   Text,
   View,
   type GestureResponderEvent,
-  type NativeSyntheticEvent,
   type StyleProp,
-  type TargetedEvent,
   type ViewStyle,
 } from 'react-native';
 import { Image, type ImageProps } from 'expo-image';
+import {
+  BORDER_WIDTH,
+  DISABLED_OPACITY,
+  FocusRing,
+  getSurfaceColors,
+  surfaceStyles,
+  useKeyboardFocus,
+  type SurfaceVariant,
+} from '@/components/shared';
 import { useTheme, type Tokens } from '@/theme';
 
 // Figma: BioFlow › Buttons › "Button" (component set 66:48).
@@ -21,7 +28,7 @@ import { useTheme, type Tokens } from '@/theme';
 // Pressed and Focus come from the Pressable at runtime, never from props.
 // Hover is intentionally not implemented: mobile has no hover (see .cursor/rules/10-design-tokens.mdc).
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
+export type ButtonVariant = SurfaceVariant;
 export type ButtonSize = 'large' | 'medium' | 'small';
 
 export type ButtonProps = {
@@ -45,12 +52,6 @@ export type ButtonProps = {
   style?: StyleProp<ViewStyle>;
 };
 
-// Geometry from the Figma component that has no token (yet).
-const BORDER_WIDTH = 1; // 1px inside stroke; Primary gets a transparent one so every style has the same box
-const FOCUS_RING_GAP = 3;
-const FOCUS_RING_WIDTH = 2;
-const FOCUS_RING_OFFSET = -(BORDER_WIDTH + FOCUS_RING_GAP + FOCUS_RING_WIDTH);
-const DISABLED_OPACITY: Record<ButtonVariant, number> = { primary: 0.3, secondary: 0.4, ghost: 0.4 };
 const SPINNER_DURATION_MS = 800;
 
 type SpinnerSource = ImageProps['source'];
@@ -87,37 +88,15 @@ function getSizeStyle(tokens: Tokens, size: ButtonSize) {
   }
 }
 
-type VisualState = { pressed: boolean; focused: boolean; disabled: boolean };
-
-function getColors(colors: Tokens['colors'], variant: ButtonVariant, state: VisualState) {
+function getLabelColor(colors: Tokens['colors'], variant: ButtonVariant, disabled: boolean) {
   switch (variant) {
     case 'primary':
-      return {
-        background: state.pressed ? colors.accent.pressed : colors.accent.default,
-        border: 'transparent',
-        label: state.disabled ? colors.text.disabled : colors.text.onAccent,
-      };
+      return disabled ? colors.text.disabled : colors.text.onAccent;
     case 'secondary':
-      return {
-        background: state.pressed ? colors.background.surface3 : colors.background.surface2,
-        // In the Focus variant the ring replaces the surface border.
-        border: state.focused ? 'transparent' : colors.border.default,
-        label: state.disabled ? colors.text.secondary : colors.text.primary,
-      };
+      return disabled ? colors.text.secondary : colors.text.primary;
     case 'ghost':
-      return {
-        background: state.pressed ? colors.accent.subtle : 'transparent',
-        border: colors.border.default,
-        label: state.disabled ? colors.text.secondary : colors.accent.default,
-      };
+      return disabled ? colors.text.secondary : colors.accent.default;
   }
-}
-
-// On web, only show the ring for keyboard focus (:focus-visible), not after a click.
-function isKeyboardFocus(event: NativeSyntheticEvent<TargetedEvent>): boolean {
-  if (Platform.OS !== 'web') return true;
-  const target = event.nativeEvent.target as unknown as { matches?: (selector: string) => boolean };
-  return target.matches?.(':focus-visible') ?? true;
 }
 
 export function Button({
@@ -135,11 +114,10 @@ export function Button({
 }: ButtonProps) {
   const tokens = useTheme();
   const { colors, radius, grid } = tokens;
-  const [focused, setFocused] = useState(false);
+  const { focused, onFocus, onBlur } = useKeyboardFocus();
 
   const sizeStyle = getSizeStyle(tokens, size);
   const inactive = disabled || loading;
-  const labelColor = getColors(colors, variant, { pressed: false, focused, disabled }).label;
   const fullWidthMax =
     grid.mobile.columns * grid.mobile.columnWidth + (grid.mobile.columns - 1) * grid.mobile.gutter;
 
@@ -147,8 +125,8 @@ export function Button({
     <Pressable
       onPress={onPress}
       disabled={inactive}
-      onFocus={(event) => setFocused(isKeyboardFocus(event))}
-      onBlur={() => setFocused(false)}
+      onFocus={onFocus}
+      onBlur={onBlur}
       hitSlop={sizeStyle.hitSlop}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
@@ -156,9 +134,9 @@ export function Button({
       accessibilityState={{ disabled: inactive, busy: loading }}
       testID={testID}
       style={({ pressed }) => {
-        const c = getColors(colors, variant, { pressed: pressed && !inactive, focused, disabled });
+        const c = getSurfaceColors(colors, variant, { pressed: pressed && !inactive, focused });
         return [
-          styles.base,
+          surfaceStyles.base,
           {
             borderRadius: radius.full,
             paddingHorizontal: sizeStyle.paddingH - BORDER_WIDTH,
@@ -172,17 +150,15 @@ export function Button({
         ];
       }}
     >
-      {focused && !inactive ? (
-        <View
-          style={[
-            styles.focusRing,
-            { borderRadius: radius.full, borderColor: colors.accent.default },
-          ]}
-        />
-      ) : null}
+      <FocusRing visible={focused && !inactive} />
       <Text
         numberOfLines={1}
-        style={[sizeStyle.text, styles.label, { color: labelColor }, loading && styles.hidden]}
+        style={[
+          sizeStyle.text,
+          styles.label,
+          { color: getLabelColor(colors, variant, disabled) },
+          loading && styles.hidden,
+        ]}
       >
         {label}
       </Text>
@@ -221,16 +197,6 @@ function Spinner({ source, size }: { source: SpinnerSource; size: number }) {
 }
 
 const styles = StyleSheet.create({
-  base: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: BORDER_WIDTH,
-    // The focus ring below replaces the browser's default outline on web
-    // (a 0-width solid outline overrides Chrome's 'auto' focus ring).
-    outlineStyle: 'solid',
-    outlineWidth: 0,
-  },
   hug: {
     alignSelf: 'flex-start',
   },
@@ -248,15 +214,6 @@ const styles = StyleSheet.create({
     left: 0,
     alignItems: 'center',
     justifyContent: 'center',
-    pointerEvents: 'none',
-  },
-  focusRing: {
-    position: 'absolute',
-    top: FOCUS_RING_OFFSET,
-    right: FOCUS_RING_OFFSET,
-    bottom: FOCUS_RING_OFFSET,
-    left: FOCUS_RING_OFFSET,
-    borderWidth: FOCUS_RING_WIDTH,
     pointerEvents: 'none',
   },
 });

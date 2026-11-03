@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button, type ButtonSize, type ButtonVariant } from '@/components/Button';
+import { Icon, ICON_NAMES } from '@/components/Icon';
+import { IconButton, type IconButtonSize } from '@/components/IconButton';
 import { useTheme } from '@/theme';
 
 const VARIANTS: { value: ButtonVariant; title: string }[] = [
@@ -10,16 +12,21 @@ const VARIANTS: { value: ButtonVariant; title: string }[] = [
   { value: 'ghost', title: 'Ghost' },
 ];
 
-const SIZES: { value: ButtonSize; title: string }[] = [
+const SIZES: { value: ButtonSize & IconButtonSize; title: string }[] = [
   { value: 'large', title: 'Large' },
   { value: 'medium', title: 'Medium' },
   { value: 'small', title: 'Small' },
 ];
 
-const STATES: { key: string; title: string; disabled?: boolean; loading?: boolean }[] = [
+const BUTTON_STATES: { key: string; title: string; disabled?: boolean; loading?: boolean }[] = [
   { key: 'default', title: 'Default' },
   { key: 'disabled', title: 'Disabled', disabled: true },
   { key: 'loading', title: 'Loading', loading: true },
+];
+
+const ICON_BUTTON_STATES: { key: string; title: string; disabled?: boolean }[] = [
+  { key: 'default', title: 'Default' },
+  { key: 'disabled', title: 'Disabled', disabled: true },
 ];
 
 export default function GalleryScreen() {
@@ -27,6 +34,8 @@ export default function GalleryScreen() {
   const [lastPressed, setLastPressed] = useState<string | null>(null);
 
   const caption = [typography.label.md, { color: colors.text.secondary }];
+  const sectionTitle = [typography.heading.md, { color: colors.text.primary }];
+  const groupTitle = [typography.heading.sm, { color: colors.text.primary }];
 
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: colors.background.canvas }]}>
@@ -34,7 +43,7 @@ export default function GalleryScreen() {
         contentContainerStyle={{
           paddingHorizontal: spacing[16],
           paddingVertical: spacing[24],
-          gap: spacing[32],
+          gap: spacing[40],
         }}
       >
         <View style={{ gap: spacing[8] }}>
@@ -47,15 +56,13 @@ export default function GalleryScreen() {
           </Text>
         </View>
 
+        {/* Button */}
         <View style={{ gap: spacing[24] }}>
-          <Text style={[typography.heading.md, { color: colors.text.primary }]}>Button</Text>
-
+          <Text style={sectionTitle}>Button</Text>
           {VARIANTS.map((variant) => (
             <View key={variant.value} style={{ gap: spacing[16] }}>
-              <Text style={[typography.heading.sm, { color: colors.text.primary }]}>
-                {variant.title}
-              </Text>
-              {STATES.map((state) => (
+              <Text style={groupTitle}>{variant.title}</Text>
+              {BUTTON_STATES.map((state) => (
                 <View key={state.key} style={{ gap: spacing[8] }}>
                   <Text style={caption}>{state.title.toUpperCase()}</Text>
                   <View style={[styles.row, { gap: spacing[12] }]}>
@@ -67,7 +74,7 @@ export default function GalleryScreen() {
                         size={size.value}
                         disabled={state.disabled}
                         loading={state.loading}
-                        onPress={() => setLastPressed(`${variant.title} · ${size.title}`)}
+                        onPress={() => setLastPressed(`Button ${variant.title} · ${size.title}`)}
                       />
                     ))}
                   </View>
@@ -75,14 +82,54 @@ export default function GalleryScreen() {
               ))}
             </View>
           ))}
-
           <View style={{ gap: spacing[8] }}>
             <Text style={caption}>FULL WIDTH</Text>
             <Button
               label="Iniciar treino"
               fullWidth
-              onPress={() => setLastPressed('Primary · Full width')}
+              onPress={() => setLastPressed('Button Primary · Full width')}
             />
+          </View>
+        </View>
+
+        {/* Icon Button */}
+        <View style={{ gap: spacing[24] }}>
+          <Text style={sectionTitle}>Icon Button</Text>
+          {VARIANTS.map((variant) => (
+            <View key={variant.value} style={{ gap: spacing[16] }}>
+              <Text style={groupTitle}>{variant.title}</Text>
+              {ICON_BUTTON_STATES.map((state) => (
+                <View key={state.key} style={{ gap: spacing[8] }}>
+                  <Text style={caption}>{state.title.toUpperCase()}</Text>
+                  <View style={[styles.row, { gap: spacing[16] }]}>
+                    {SIZES.map((size) => (
+                      <IconButton
+                        key={size.value}
+                        icon="plus"
+                        accessibilityLabel="Adicionar"
+                        variant={variant.value}
+                        size={size.value}
+                        disabled={state.disabled}
+                        onPress={() => setLastPressed(`Icon Button ${variant.title} · ${size.title}`)}
+                      />
+                    ))}
+                  </View>
+                </View>
+              ))}
+            </View>
+          ))}
+        </View>
+
+        {/* Icons */}
+        <View style={{ gap: spacing[16] }}>
+          <Text style={sectionTitle}>Ícones</Text>
+          <View style={[styles.row, { gap: spacing[16] }]}>
+            {ICON_NAMES.map((name) => (
+              <View key={name} style={[styles.iconCell, { gap: spacing[8] }]}>
+                <Icon name={name} />
+                <Text style={[typography.body.sm, { color: colors.text.secondary }]}>{name}</Text>
+              </View>
+            ))}
           </View>
         </View>
       </ScrollView>
@@ -97,6 +144,9 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     flexWrap: 'wrap',
+    alignItems: 'center',
+  },
+  iconCell: {
     alignItems: 'center',
   },
 });
