@@ -26,5 +26,5 @@ const { colors } = useTheme();
 
 ## Pendências (03/11/2026)
 - `settings` tem duas cores no Figma (trilhos em `ink/200`, botões em `text/primary`), então ficou fora por enquanto. Decidir na Nav Bar: uma cor só, ou o componente aceitar cor secundária.
-- `more-horizontal`: a exportação SVG do Figma sai vazia (elipses 2×2 com traço central). O SVG foi refeito a partir da geometria do próprio nó (três círculos r=1, traço 2).
+- `more-horizontal`: estava invisível no Figma (traço alinhado por dentro em círculos de 2px). Corrigido em 03/11 (traço centralizado) e reexportado. O "⋯" foi desligado nas 15 telas que o tinham ligado sem aparecer.
 - Os ícones de status bar (signal, wifi, battery) não entram: no app usamos a barra de status do sistema.

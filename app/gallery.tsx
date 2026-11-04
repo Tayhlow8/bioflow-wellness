@@ -5,8 +5,11 @@ import { Avatar, type AvatarSize } from '@/components/Avatar';
 import { Badge, type BadgeColor, type BadgeVariant } from '@/components/Badge';
 import { Button, type ButtonSize, type ButtonVariant } from '@/components/Button';
 import { EditBadge } from '@/components/EditBadge';
+import { Header } from '@/components/Header';
 import { Icon, ICON_NAMES } from '@/components/Icon';
 import { IconButton, type IconButtonSize } from '@/components/IconButton';
+import { NotificationBell } from '@/components/NotificationBell';
+import { RootHeader } from '@/components/RootHeader';
 import { TextInput, type TextInputSize } from '@/components/TextInput';
 import { useTheme } from '@/theme';
 
@@ -202,6 +205,35 @@ export default function GalleryScreen() {
               value={password}
               onChangeText={setPassword}
             />
+          </View>
+        </View>
+
+        {/* Headers */}
+        <View style={{ gap: spacing[24] }}>
+          <Text style={sectionTitle}>Header</Text>
+          {/* Full-bleed, like on a screen. */}
+          <View style={{ gap: spacing[16], marginHorizontal: -spacing[16] }}>
+            <Text style={[caption, { paddingHorizontal: spacing[16] }]}>COM VOLTAR</Text>
+            <Header title="Treino de hoje" onBack={() => setLastPressed('Header · Voltar')} />
+            <Text style={[caption, { paddingHorizontal: spacing[16] }]}>COM VOLTAR E AÇÃO</Text>
+            <Header
+              title="Detalhe do treino"
+              onBack={() => setLastPressed('Header · Voltar')}
+              action={{
+                icon: 'more-horizontal',
+                accessibilityLabel: 'Mais opções',
+                onPress: () => setLastPressed('Header · Mais opções'),
+              }}
+            />
+            <Text style={[caption, { paddingHorizontal: spacing[16] }]}>ROOT HEADER</Text>
+            <RootHeader
+              title="Meu Progresso"
+              onNotificationsPress={() => setLastPressed('Root Header · Notificações')}
+            />
+          </View>
+          <View style={{ gap: spacing[8] }}>
+            <Text style={caption}>NOTIFICATION BELL</Text>
+            <NotificationBell onPress={() => setLastPressed('Notification Bell')} />
           </View>
         </View>
 
