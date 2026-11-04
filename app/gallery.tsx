@@ -7,6 +7,7 @@ import { Button, type ButtonSize, type ButtonVariant } from '@/components/Button
 import { EditBadge } from '@/components/EditBadge';
 import { ProfilePhoto } from '@/components/ProfilePhoto';
 import { ListGroup, ListRow } from '@/components/ListRow';
+import { Stepper } from '@/components/Stepper';
 import { ToggleSwitch } from '@/components/ToggleSwitch';
 import { Header } from '@/components/Header';
 import { Icon, ICON_NAMES } from '@/components/Icon';
@@ -50,6 +51,11 @@ const INPUT_STATES: { key: string; title: string; value?: string; error?: boolea
   { key: 'disabled', title: 'Disabled', disabled: true },
 ];
 
+/** 2200 → "2.200" (pt-BR thousands separator, without relying on Intl). */
+function formatThousands(value: number) {
+  return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
 const AVATAR_SIZES: AvatarSize[] = ['xsmall', 'small', 'medium', 'large'];
 
 // Sample photo for the gallery only (the app icon), so no real person's photo ships with the repo.
@@ -70,6 +76,9 @@ export default function GalleryScreen() {
   const [clientTab, setClientTab] = useState<string>('home');
   const [notifications, setNotifications] = useState(true);
   const [wifiOnly, setWifiOnly] = useState(false);
+  const [duration, setDuration] = useState(45);
+  const [calories, setCalories] = useState(2200);
+  const [sets, setSets] = useState(1);
 
   // Figma widths come from the mobile grid: Large = 4 columns, Medium = 3, Small = 2 + one gutter.
   const span = (columns: number) =>
@@ -277,6 +286,15 @@ export default function GalleryScreen() {
             <ListRow type="chevron" label="Alterar senha" onPress={() => setLastPressed('List Row · Alterar senha')} />
             <ListRow type="chevron" label="Termos e privacidade" onPress={() => setLastPressed('List Row · Termos e privacidade')} />
           </ListGroup>
+        </View>
+
+        {/* Stepper */}
+        <View style={{ gap: spacing[16] }}>
+          <Text style={sectionTitle}>Stepper</Text>
+          <Stepper label="Duração" value={duration} onValueChange={setDuration} step={5} min={5} max={180} format={(v) => `${v} min`} />
+          <Stepper label="Calorias" value={calories} onValueChange={setCalories} step={50} min={1000} max={5000} format={(v) => `${formatThousands(v)} kcal`} />
+          <Text style={caption}>NO MÍNIMO (− DESABILITADO)</Text>
+          <Stepper label="Séries" value={sets} onValueChange={setSets} min={1} max={10} format={(v) => `${v} ${v === 1 ? 'série' : 'séries'}`} />
         </View>
 
         {/* Nav Bar */}
