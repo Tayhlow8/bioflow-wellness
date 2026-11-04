@@ -1,2 +1,2 @@
 export { EditBadge } from './EditBadge';
-export type { EditBadgeProps } from './EditBadge';
+export type { EditBadgeProps, EditBadgeSize } from './EditBadge';

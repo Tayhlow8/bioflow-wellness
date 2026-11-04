@@ -5,6 +5,7 @@ import { Avatar, type AvatarSize } from '@/components/Avatar';
 import { Badge, type BadgeColor, type BadgeVariant } from '@/components/Badge';
 import { Button, type ButtonSize, type ButtonVariant } from '@/components/Button';
 import { EditBadge } from '@/components/EditBadge';
+import { ProfilePhoto } from '@/components/ProfilePhoto';
 import { Header } from '@/components/Header';
 import { Icon, ICON_NAMES } from '@/components/Icon';
 import { IconButton, type IconButtonSize } from '@/components/IconButton';
@@ -50,7 +51,8 @@ const INPUT_STATES: { key: string; title: string; value?: string; error?: boolea
 const AVATAR_SIZES: AvatarSize[] = ['xsmall', 'small', 'medium', 'large'];
 
 // Sample photo for the gallery only (the app icon), so no real person's photo ships with the repo.
-const SAMPLE_PHOTO = require('../assets/images/icon.png');
+// Sample photo for Avatar / Profile Photo: the same image used in the Figma components.
+const SAMPLE_PHOTO = require('../assets/images/sample-avatar.png');
 
 const ICON_BUTTON_STATES: { key: string; title: string; disabled?: boolean }[] = [
   { key: 'default', title: 'Default' },
@@ -302,11 +304,37 @@ export default function GalleryScreen() {
             <Text style={caption}>EDIT BADGE</Text>
             <View style={[styles.row, { gap: spacing[24] }]}>
               <EditBadge />
+              <EditBadge size="large" />
               <View>
                 <Avatar name="Marina Souza" size="large" />
                 <EditBadge style={styles.editOnAvatar} />
               </View>
             </View>
+          </View>
+        </View>
+
+        {/* Profile Photo */}
+        <View style={{ gap: spacing[24] }}>
+          <Text style={sectionTitle}>Profile Photo</Text>
+          {(['photo', 'initials'] as const).map((kind) => (
+            <View key={kind} style={{ gap: spacing[8] }}>
+              <Text style={caption}>{kind === 'photo' ? 'FOTO' : 'INICIAIS'}</Text>
+              <View style={[styles.row, { gap: spacing[24] }]}>
+                {(['medium', 'large'] as const).map((size) => (
+                  <ProfilePhoto
+                    key={size}
+                    name="Marina Souza"
+                    size={size}
+                    photo={kind === 'photo' ? SAMPLE_PHOTO : undefined}
+                    onPress={() => setLastPressed(`Profile Photo · ${size} · ${kind === 'photo' ? 'Foto' : 'Iniciais'}`)}
+                  />
+                ))}
+              </View>
+            </View>
+          ))}
+          <View style={{ gap: spacing[8] }}>
+            <Text style={caption}>SEM EDIÇÃO (SEM onPress)</Text>
+            <ProfilePhoto name="Marina Souza" photo={SAMPLE_PHOTO} />
           </View>
         </View>
 

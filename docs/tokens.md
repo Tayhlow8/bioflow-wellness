@@ -44,11 +44,17 @@ const { colors, spacing, radius, typography } = useTheme();
 ## Avatar (03/11/2026)
 - As iniciais do Avatar não usavam text style em 3 dos 4 tamanhos. Agora: XSmall e Medium → `Label/sm`, Large → `Label/md` (tracking 10% em vez de 12%, diferença de 0,2px) e Small → novo `Label/xs` (DM Sans SemiBold 9, 130%, 12%). No código: `typography.label.xs`.
 
-## Nav Bar (04/11/2026)
+## Nav Bar (03/11/2026)
 - Treinador e Cliente agora seguem a mesma regra: abas de ponta a ponta (space-between). A Nav Cliente agrupava as abas no centro e, em 3 telas (Home, Progresso, Perfil), estava com 292px e deslocada (x=87); foi corrigida para largura total.
 - Abas alinhadas pelo topo: a aba ativa é mais alta (tracinho verde), então centralizar fazia os ícones "pularem" 3,5px ao trocar de aba.
 - As abas Biblioteca e Gestão ativas tinham largura fixa (81 e 78) e empurravam as outras; agora abraçam o conteúdo como as demais.
 - Ícones: `users` na Nav do Treinador tinha corpos preenchidos só na instância (voltou a contorno, igual ao Icon Set); a casa da Nav Cliente era a do Feather e passou a ser a `home` do Icon Set; `settings` passou a ter uma cor só; `user` entrou no Icon Set.
+
+## Profile Photo (03/11/2026)
+- Não existia componente: Perfil e Onboarding (Foto) usavam um Avatar de 40px esticado (94 e 120) e o Edit Badge solto (33px esticado no Perfil, 14px no Onboarding). Agora existe o set **Profile Photo** (Avatars): Size Medium 96 / Large 120 × Tipo Foto / Iniciais. As duas telas usam instâncias dele.
+- Sem foto: iniciais em `Heading/xl` (96) e `Display/lg` (120). O Onboarding (Foto) passou a mostrar esse estado.
+- **Edit Badge** virou set: Small (14px, lápis 8) para o Avatar e Large (28px, lápis 14) para a Profile Photo. O Large tem anel de 2px em `background/canvas` para não sumir sobre as iniciais (mesmo surface-2).
+- No código: `ProfilePhoto` com `onPress` vira botão ("Alterar foto" / "Adicionar foto") e mostra o selo; sem `onPress` é só imagem.
 
 ## Pendência conhecida
 - **42% dos textos das telas (318 de 751) não usam text style** e têm fonte/tamanho fixos — os mais comuns: DM Sans SemiBold 14 (92×), Barlow Condensed Bold 16 (53×), DM Sans SemiBold 10/15/12. Ao implementar, **mapeie para o style mais próximo e sinalize** em vez de criar tamanho novo no código; o ideal é criar/aplicar os styles que faltam no Figma.
