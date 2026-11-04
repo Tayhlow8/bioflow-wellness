@@ -62,5 +62,11 @@ const { colors, spacing, radius, typography } = useTheme();
 - Disabled: opacidade 0,45 → 0,4, igual aos outros componentes (Secondary/Ghost).
 - No código: `role="switch"` com `aria-checked`; Espaço e Enter alternam no navegador; área de toque 44px de altura.
 
+## List Row (03/11/2026)
+- O toggle da linha era um desenho solto (bolinha branca, sem token); agora é uma instância do Toggle Switch. No Perfil a bolinha ficou escura, como no componente.
+- A seta virou o `chevron-right` do Icon Set (20px, `text/secondary`), mesma aparência.
+- Nova propriedade **State** com `Pressed` (fundo `surface-3`) nas linhas Chevron e Value. Na linha de Toggle, tocar em qualquer parte alterna o toggle (o próprio toggle mostra o toque).
+- O cartão (surface-2, borda 1,5 `border/subtle`, cantos 12, divisória de 1px) continua montado na tela no Figma; no código é o `ListGroup`, que põe as divisórias sozinho.
+
 ## Pendência conhecida
 - **42% dos textos das telas (318 de 751) não usam text style** e têm fonte/tamanho fixos — os mais comuns: DM Sans SemiBold 14 (92×), Barlow Condensed Bold 16 (53×), DM Sans SemiBold 10/15/12. Ao implementar, **mapeie para o style mais próximo e sinalize** em vez de criar tamanho novo no código; o ideal é criar/aplicar os styles que faltam no Figma.

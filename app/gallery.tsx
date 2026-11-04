@@ -6,6 +6,7 @@ import { Badge, type BadgeColor, type BadgeVariant } from '@/components/Badge';
 import { Button, type ButtonSize, type ButtonVariant } from '@/components/Button';
 import { EditBadge } from '@/components/EditBadge';
 import { ProfilePhoto } from '@/components/ProfilePhoto';
+import { ListGroup, ListRow } from '@/components/ListRow';
 import { ToggleSwitch } from '@/components/ToggleSwitch';
 import { Header } from '@/components/Header';
 import { Icon, ICON_NAMES } from '@/components/Icon';
@@ -260,6 +261,22 @@ export default function GalleryScreen() {
             <ToggleSwitch value={false} onValueChange={() => {}} accessibilityLabel="Desligado indisponível" disabled />
             <ToggleSwitch value onValueChange={() => {}} accessibilityLabel="Ligado indisponível" disabled />
           </View>
+        </View>
+
+        {/* List Row */}
+        <View style={{ gap: spacing[16] }}>
+          <Text style={sectionTitle}>List Row</Text>
+          <Text style={caption}>PREFERÊNCIAS</Text>
+          <ListGroup>
+            <ListRow type="toggle" label="Notificações" value={notifications} onValueChange={setNotifications} />
+            <ListRow type="toggle" label="Baixar treinos no Wi-Fi" value={wifiOnly} onValueChange={setWifiOnly} />
+            <ListRow type="value" label="Unidades" value="kg · cm" onPress={() => setLastPressed('List Row · Unidades')} />
+          </ListGroup>
+          <Text style={caption}>CONTA</Text>
+          <ListGroup>
+            <ListRow type="chevron" label="Alterar senha" onPress={() => setLastPressed('List Row · Alterar senha')} />
+            <ListRow type="chevron" label="Termos e privacidade" onPress={() => setLastPressed('List Row · Termos e privacidade')} />
+          </ListGroup>
         </View>
 
         {/* Nav Bar */}

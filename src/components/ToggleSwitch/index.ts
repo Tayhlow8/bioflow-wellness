@@ -1,2 +1,2 @@
-export { ToggleSwitch } from './ToggleSwitch';
+export { ToggleSwitch, ToggleSwitchTrack } from './ToggleSwitch';
 export type { ToggleSwitchProps } from './ToggleSwitch';
