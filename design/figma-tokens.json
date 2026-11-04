@@ -2,7 +2,7 @@
   "source": {
     "figmaFileKey": "26vKmcwMdrLsqfRZDWOsfi",
     "exportedAt": "2026-11-03",
-    "note": "Snapshot do Figma (coleções Color Primitives, Color Tokens, Spacing, Radius, Grid e text styles). Para atualizar: reexporte do Figma e rode `node scripts/generate-tokens.mjs`."
+    "note": "Snapshot do Figma (coleções Color Primitives, Color Tokens, Spacing, Radius, Grid text styles e effect styles). Para atualizar: reexporte do Figma e rode `node scripts/generate-tokens.mjs`."
   },
   "colorPrimitives": {
     "obsidian/canvas": "#0b0b0e",
@@ -48,40 +48,256 @@
     "feedback/warning-subtle": "status/warning-ghost"
   },
   "spacing": {
-    "none": 0, "2": 2, "4": 4, "8": 8, "12": 12, "16": 16, "20": 20, "24": 24, "28": 28,
-    "32": 32, "36": 36, "40": 40, "44": 44, "48": 48, "52": 52, "56": 56, "60": 60, "64": 64
+    "none": 0,
+    "2": 2,
+    "4": 4,
+    "8": 8,
+    "12": 12,
+    "16": 16,
+    "20": 20,
+    "24": 24,
+    "28": 28,
+    "32": 32,
+    "36": 36,
+    "40": 40,
+    "44": 44,
+    "48": 48,
+    "52": 52,
+    "56": 56,
+    "60": 60,
+    "64": 64
   },
   "radius": {
-    "none": 0, "4": 4, "6": 6, "8": 8, "12": 12, "16": 16, "20": 20, "24": 24, "28": 28,
-    "32": 32, "36": 36, "40": 40, "full": 999
+    "none": 0,
+    "4": 4,
+    "6": 6,
+    "8": 8,
+    "12": 12,
+    "16": 16,
+    "20": 20,
+    "24": 24,
+    "28": 28,
+    "32": 32,
+    "36": 36,
+    "40": 40,
+    "full": 999
   },
   "grid": {
-    "mobile":  { "screenWidth": 375,  "columns": 4,  "gutter": 16, "columnWidth": 74 },
-    "tablet":  { "screenWidth": 768,  "columns": 8,  "gutter": 24, "columnWidth": 69 },
-    "desktop": { "screenWidth": 1440, "columns": 12, "gutter": 24, "columnWidth": 84.67 }
+    "mobile": {
+      "screenWidth": 375,
+      "columns": 4,
+      "gutter": 16,
+      "columnWidth": 74
+    },
+    "tablet": {
+      "screenWidth": 768,
+      "columns": 8,
+      "gutter": 24,
+      "columnWidth": 69
+    },
+    "desktop": {
+      "screenWidth": 1440,
+      "columns": 12,
+      "gutter": 24,
+      "columnWidth": 84.67
+    }
   },
   "textStyles": [
-    { "name": "Display/4xl", "family": "Barlow Condensed", "style": "Black",     "size": 96, "lineHeightPercent": 88,  "letterSpacingPercent": -1 },
-    { "name": "Display/3xl", "family": "Barlow Condensed", "style": "ExtraBold", "size": 72, "lineHeightPercent": 90,  "letterSpacingPercent": -0.5 },
-    { "name": "Display/2xl", "family": "Barlow Condensed", "style": "ExtraBold", "size": 56, "lineHeightPercent": 92,  "letterSpacingPercent": 0 },
-    { "name": "Display/xl",  "family": "Barlow Condensed", "style": "ExtraBold", "size": 48, "lineHeightPercent": 93,  "letterSpacingPercent": 0 },
-    { "name": "Display/lg",  "family": "Barlow Condensed", "style": "ExtraBold", "size": 40, "lineHeightPercent": 94,  "letterSpacingPercent": 0 },
-    { "name": "Heading/xl",  "family": "Barlow Condensed", "style": "Bold",      "size": 32, "lineHeightPercent": 100, "letterSpacingPercent": 0 },
-    { "name": "Heading/lg",  "family": "Barlow Condensed", "style": "Bold",      "size": 28, "lineHeightPercent": 100, "letterSpacingPercent": 0 },
-    { "name": "Heading/md",  "family": "Barlow Condensed", "style": "Bold",      "size": 22, "lineHeightPercent": 105, "letterSpacingPercent": 0 },
-    { "name": "Heading/sm",  "family": "Barlow Condensed", "style": "Bold",      "size": 18, "lineHeightPercent": 110, "letterSpacingPercent": 0 },
-    { "name": "Body/lg",     "family": "DM Sans",          "style": "Regular",   "size": 16, "lineHeightPercent": 160, "letterSpacingPercent": 0 },
-    { "name": "Body/md",     "family": "DM Sans",          "style": "Regular",   "size": 14, "lineHeightPercent": 160, "letterSpacingPercent": 0 },
-    { "name": "Body/sm",     "family": "DM Sans",          "style": "Regular",   "size": 12, "lineHeightPercent": 150, "letterSpacingPercent": 0 },
-    { "name": "Label/lg",    "family": "DM Sans",          "style": "SemiBold",  "size": 13, "lineHeightPercent": 130, "letterSpacingPercent": 8 },
-    { "name": "Label/md",    "family": "DM Sans",          "style": "SemiBold",  "size": 11, "lineHeightPercent": 130, "letterSpacingPercent": 10 },
-    { "name": "Label/sm",    "family": "DM Sans",          "style": "SemiBold",  "size": 10, "lineHeightPercent": 130, "letterSpacingPercent": 12 },
-    { "name": "Label/xs",    "family": "DM Sans",          "style": "SemiBold",  "size": 9,  "lineHeightPercent": 130, "letterSpacingPercent": 12 },
-    { "name": "Button/lg",   "family": "Barlow Condensed", "style": "Bold",      "size": 16, "lineHeightPercent": null, "letterSpacingPercent": 4 },
-    { "name": "Button/md",   "family": "Barlow Condensed", "style": "Bold",      "size": 15, "lineHeightPercent": null, "letterSpacingPercent": 4 },
-    { "name": "Button/sm",   "family": "Barlow Condensed", "style": "Bold",      "size": 13, "lineHeightPercent": null, "letterSpacingPercent": 4 },
-    { "name": "Numeric/xl",  "family": "Barlow Condensed", "style": "Bold",      "size": 40, "lineHeightPercent": null, "letterSpacingPercent": 0 },
-    { "name": "Numeric/lg",  "family": "Barlow Condensed", "style": "Bold",      "size": 28, "lineHeightPercent": null, "letterSpacingPercent": 0 },
-    { "name": "Numeric/md",  "family": "Barlow Condensed", "style": "Bold",      "size": 20, "lineHeightPercent": null, "letterSpacingPercent": 0 }
+    {
+      "name": "Display/4xl",
+      "family": "Barlow Condensed",
+      "style": "Black",
+      "size": 96,
+      "lineHeightPercent": 88,
+      "letterSpacingPercent": -1
+    },
+    {
+      "name": "Display/3xl",
+      "family": "Barlow Condensed",
+      "style": "ExtraBold",
+      "size": 72,
+      "lineHeightPercent": 90,
+      "letterSpacingPercent": -0.5
+    },
+    {
+      "name": "Display/2xl",
+      "family": "Barlow Condensed",
+      "style": "ExtraBold",
+      "size": 56,
+      "lineHeightPercent": 92,
+      "letterSpacingPercent": 0
+    },
+    {
+      "name": "Display/xl",
+      "family": "Barlow Condensed",
+      "style": "ExtraBold",
+      "size": 48,
+      "lineHeightPercent": 93,
+      "letterSpacingPercent": 0
+    },
+    {
+      "name": "Display/lg",
+      "family": "Barlow Condensed",
+      "style": "ExtraBold",
+      "size": 40,
+      "lineHeightPercent": 94,
+      "letterSpacingPercent": 0
+    },
+    {
+      "name": "Heading/xl",
+      "family": "Barlow Condensed",
+      "style": "Bold",
+      "size": 32,
+      "lineHeightPercent": 100,
+      "letterSpacingPercent": 0
+    },
+    {
+      "name": "Heading/lg",
+      "family": "Barlow Condensed",
+      "style": "Bold",
+      "size": 28,
+      "lineHeightPercent": 100,
+      "letterSpacingPercent": 0
+    },
+    {
+      "name": "Heading/md",
+      "family": "Barlow Condensed",
+      "style": "Bold",
+      "size": 22,
+      "lineHeightPercent": 105,
+      "letterSpacingPercent": 0
+    },
+    {
+      "name": "Heading/sm",
+      "family": "Barlow Condensed",
+      "style": "Bold",
+      "size": 18,
+      "lineHeightPercent": 110,
+      "letterSpacingPercent": 0
+    },
+    {
+      "name": "Body/lg",
+      "family": "DM Sans",
+      "style": "Regular",
+      "size": 16,
+      "lineHeightPercent": 160,
+      "letterSpacingPercent": 0
+    },
+    {
+      "name": "Body/md",
+      "family": "DM Sans",
+      "style": "Regular",
+      "size": 14,
+      "lineHeightPercent": 160,
+      "letterSpacingPercent": 0
+    },
+    {
+      "name": "Body/sm",
+      "family": "DM Sans",
+      "style": "Regular",
+      "size": 12,
+      "lineHeightPercent": 150,
+      "letterSpacingPercent": 0
+    },
+    {
+      "name": "Label/lg",
+      "family": "DM Sans",
+      "style": "SemiBold",
+      "size": 13,
+      "lineHeightPercent": 130,
+      "letterSpacingPercent": 8
+    },
+    {
+      "name": "Label/md",
+      "family": "DM Sans",
+      "style": "SemiBold",
+      "size": 11,
+      "lineHeightPercent": 130,
+      "letterSpacingPercent": 10
+    },
+    {
+      "name": "Label/sm",
+      "family": "DM Sans",
+      "style": "SemiBold",
+      "size": 10,
+      "lineHeightPercent": 130,
+      "letterSpacingPercent": 12
+    },
+    {
+      "name": "Label/xs",
+      "family": "DM Sans",
+      "style": "SemiBold",
+      "size": 9,
+      "lineHeightPercent": 130,
+      "letterSpacingPercent": 12
+    },
+    {
+      "name": "Button/lg",
+      "family": "Barlow Condensed",
+      "style": "Bold",
+      "size": 16,
+      "lineHeightPercent": null,
+      "letterSpacingPercent": 4
+    },
+    {
+      "name": "Button/md",
+      "family": "Barlow Condensed",
+      "style": "Bold",
+      "size": 15,
+      "lineHeightPercent": null,
+      "letterSpacingPercent": 4
+    },
+    {
+      "name": "Button/sm",
+      "family": "Barlow Condensed",
+      "style": "Bold",
+      "size": 13,
+      "lineHeightPercent": null,
+      "letterSpacingPercent": 4
+    },
+    {
+      "name": "Numeric/xl",
+      "family": "Barlow Condensed",
+      "style": "Bold",
+      "size": 40,
+      "lineHeightPercent": null,
+      "letterSpacingPercent": 0
+    },
+    {
+      "name": "Numeric/lg",
+      "family": "Barlow Condensed",
+      "style": "Bold",
+      "size": 28,
+      "lineHeightPercent": null,
+      "letterSpacingPercent": 0
+    },
+    {
+      "name": "Numeric/md",
+      "family": "Barlow Condensed",
+      "style": "Bold",
+      "size": 20,
+      "lineHeightPercent": null,
+      "letterSpacingPercent": 0
+    },
+    {
+      "name": "Title/md",
+      "family": "DM Sans",
+      "style": "SemiBold",
+      "size": 14,
+      "lineHeightPercent": 160,
+      "letterSpacingPercent": 0
+    }
+  ],
+  "effects": [
+    {
+      "name": "Glow/accent",
+      "type": "DROP_SHADOW",
+      "color": "#c8ff57",
+      "opacity": 0.6,
+      "x": 0,
+      "y": 0,
+      "blur": 8,
+      "spread": 0
+    }
   ]
 }

@@ -5,6 +5,7 @@ import { Avatar, type AvatarSize } from '@/components/Avatar';
 import { Badge, type BadgeColor, type BadgeVariant } from '@/components/Badge';
 import { Button, type ButtonSize, type ButtonVariant } from '@/components/Button';
 import { EditBadge } from '@/components/EditBadge';
+import { ExerciseCard } from '@/components/ExerciseCard';
 import { ProfilePhoto } from '@/components/ProfilePhoto';
 import { ListGroup, ListRow } from '@/components/ListRow';
 import { Stepper } from '@/components/Stepper';
@@ -61,6 +62,8 @@ const AVATAR_SIZES: AvatarSize[] = ['xsmall', 'small', 'medium', 'large'];
 // Sample photo for the gallery only (the app icon), so no real person's photo ships with the repo.
 // Sample photo for Avatar / Profile Photo: the same image used in the Figma components.
 const SAMPLE_PHOTO = require('../assets/images/sample-avatar.png');
+// Sample exercise thumbnail: the same image used in the Figma Exercise Card.
+const SAMPLE_EXERCISE = require('../assets/images/sample-exercise.png');
 
 const ICON_BUTTON_STATES: { key: string; title: string; disabled?: boolean }[] = [
   { key: 'default', title: 'Default' },
@@ -79,6 +82,7 @@ export default function GalleryScreen() {
   const [duration, setDuration] = useState(45);
   const [calories, setCalories] = useState(2200);
   const [sets, setSets] = useState(1);
+  const [paused, setPaused] = useState(false);
 
   // Figma widths come from the mobile grid: Large = 4 columns, Medium = 3, Small = 2 + one gutter.
   const span = (columns: number) =>
@@ -295,6 +299,24 @@ export default function GalleryScreen() {
           <Stepper label="Calorias" value={calories} onValueChange={setCalories} step={50} min={1000} max={5000} format={(v) => `${formatThousands(v)} kcal`} />
           <Text style={caption}>NO MÍNIMO (− DESABILITADO)</Text>
           <Stepper label="Séries" value={sets} onValueChange={setSets} min={1} max={10} format={(v) => `${v} ${v === 1 ? 'série' : 'séries'}`} />
+        </View>
+
+        {/* Exercise Card */}
+        <View style={{ gap: spacing[16] }}>
+          <Text style={sectionTitle}>Exercise Card</Text>
+          <ExerciseCard state="completed" title="Bicicleta em casa + prancha" subtitle="3 séries · 60s" thumbnail={SAMPLE_EXERCISE} />
+          <ExerciseCard state="upcoming" title="Bicicleta em casa + prancha" subtitle="3 séries · 60s" thumbnail={SAMPLE_EXERCISE} />
+          <ExerciseCard
+            state="active"
+            title="Bicicleta em casa + prancha"
+            subtitle="3 séries · 60s"
+            thumbnail={SAMPLE_EXERCISE}
+            timer="00:32"
+            actionLabel={paused ? 'Retomar' : 'Pausar'}
+            onActionPress={() => setPaused((p) => !p)}
+          />
+          <Text style={caption}>SEM MINIATURA</Text>
+          <ExerciseCard state="upcoming" title="Agachamento com deslocamento" subtitle="3 séries · 12 repetições" />
         </View>
 
         {/* Nav Bar */}

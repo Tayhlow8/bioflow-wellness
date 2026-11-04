@@ -222,11 +222,39 @@ export const typography = {
       fontSize: 20,
     },
   },
+  title: {
+    md: {
+      fontFamily: "DMSans_600SemiBold",
+      fontSize: 14,
+      lineHeight: 22,
+    },
+  },
 } as const;
 
-export const tokens = { colors, spacing, radius, grid, typography } as const;
+export const effects = {
+  glow: {
+    accent: {
+      color: "#c8ff57",
+      opacity: 0.6,
+      x: 0,
+      y: 0,
+      blur: 8,
+      spread: 0,
+    },
+  },
+} as const;
+
+export const tokens = { colors, spacing, radius, grid, typography, effects } as const;
 
 export type Tokens = typeof tokens;
+export type EffectToken = {
+  readonly color: string;
+  readonly opacity: number;
+  readonly x: number;
+  readonly y: number;
+  readonly blur: number;
+  readonly spread: number;
+};
 export type TextStyleToken = {
   readonly fontFamily: string;
   readonly fontSize: number;

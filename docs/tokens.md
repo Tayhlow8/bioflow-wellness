@@ -72,5 +72,11 @@ const { colors, spacing, radius, typography } = useTheme();
 - O botão − tinha uma moldura extra com fundo surface-3 (e 38px de altura); agora os dois botões são Icon Button Ghost Small, iguais. O Stepper passou de 54 para 52px de altura (8 + 36 + 8).
 - No limite mínimo/máximo, o botão daquele lado fica desabilitado. No código: `min`, `max`, `step` e `format` (ex.: `${v} min`); o novo valor é anunciado pelo leitor de tela.
 
+## Exercise Card (03/11/2026)
+- Novo text style **Title/md** (DM Sans SemiBold 14/22) para títulos de card. O título do card usava Body/md com o peso trocado para Bold na mão. No código: `typography.title.md`. Os ~92 textos soltos em DM Sans SemiBold 14 nas telas podem passar a usar esse estilo.
+- Primeiro efeito do DS: effect style **Glow/accent** (accent a 60%, blur 8, sem deslocamento), aplicado no check do exercício concluído. No código: `effects.glow.accent` + `dropShadowStyle()` (src/theme/effects.ts), que faz o brilho seguir o desenho do ícone em iOS, Android e web.
+- No Completed, a linha principal não ocupava a largura toda e o check ficava 7px antes da borda; agora alinha com o indicador do Upcoming.
+- Nas telas, 18 inputs têm uma sombra de outra biblioteca (preto a 4%, invisível no fundo escuro). Fica para revisar.
+
 ## Pendência conhecida
 - **42% dos textos das telas (318 de 751) não usam text style** e têm fonte/tamanho fixos — os mais comuns: DM Sans SemiBold 14 (92×), Barlow Condensed Bold 16 (53×), DM Sans SemiBold 10/15/12. Ao implementar, **mapeie para o style mais próximo e sinalize** em vez de criar tamanho novo no código; o ideal é criar/aplicar os styles que faltam no Figma.

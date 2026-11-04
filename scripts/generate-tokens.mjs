@@ -43,6 +43,15 @@ for (const s of src.textStyles) {
   (typography[group] ??= {})[size] = style;
 }
 
+// ── Efeitos (effect styles do Figma) ──
+// Só sombras/brilhos com nome no DS. Componentes usam via dropShadowStyle() (src/theme/effects.ts).
+const effects = {};
+for (const e of src.effects ?? []) {
+  if (e.type !== 'DROP_SHADOW') throw new Error(`Efeito não suportado: ${e.type} (${e.name})`);
+  const [group, token] = e.name.split('/').map((p) => camel(p.toLowerCase()));
+  (effects[group] ??= {})[token] = { color: e.color, opacity: e.opacity, x: e.x, y: e.y, blur: e.blur, spread: e.spread };
+}
+
 const obj = (o, indent = 2) => {
   const pad = ' '.repeat(indent);
   const lines = Object.entries(o).map(([k, v]) => {
@@ -69,9 +78,19 @@ export const grid = ${obj(src.grid)} as const;
 
 export const typography = ${obj(typography)} as const;
 
-export const tokens = { colors, spacing, radius, grid, typography } as const;
+export const effects = ${obj(effects)} as const;
+
+export const tokens = { colors, spacing, radius, grid, typography, effects } as const;
 
 export type Tokens = typeof tokens;
+export type EffectToken = {
+  readonly color: string;
+  readonly opacity: number;
+  readonly x: number;
+  readonly y: number;
+  readonly blur: number;
+  readonly spread: number;
+};
 export type TextStyleToken = {
   readonly fontFamily: string;
   readonly fontSize: number;
@@ -83,4 +102,4 @@ export type TextStyleToken = {
 const target = resolve(root, 'src/theme/tokens.ts');
 mkdirSync(dirname(target), { recursive: true });
 writeFileSync(target, out);
-console.log(`tokens.ts gerado: ${Object.keys(colors).length} grupos de cor, ${Object.keys(src.textStyles).length} text styles`);
+console.log(`tokens.ts gerado: ${Object.keys(colors).length} grupos de cor, ${Object.keys(src.textStyles).length} text styles, ${(src.effects ?? []).length} efeitos`);
