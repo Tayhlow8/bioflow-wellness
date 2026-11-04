@@ -6,6 +6,7 @@ import { Badge, type BadgeColor, type BadgeVariant } from '@/components/Badge';
 import { Button, type ButtonSize, type ButtonVariant } from '@/components/Button';
 import { EditBadge } from '@/components/EditBadge';
 import { ProfilePhoto } from '@/components/ProfilePhoto';
+import { ToggleSwitch } from '@/components/ToggleSwitch';
 import { Header } from '@/components/Header';
 import { Icon, ICON_NAMES } from '@/components/Icon';
 import { IconButton, type IconButtonSize } from '@/components/IconButton';
@@ -66,6 +67,8 @@ export default function GalleryScreen() {
   const [password, setPassword] = useState('treino123');
   const [trainerTab, setTrainerTab] = useState<string>('inicio');
   const [clientTab, setClientTab] = useState<string>('home');
+  const [notifications, setNotifications] = useState(true);
+  const [wifiOnly, setWifiOnly] = useState(false);
 
   // Figma widths come from the mobile grid: Large = 4 columns, Medium = 3, Small = 2 + one gutter.
   const span = (columns: number) =>
@@ -239,6 +242,23 @@ export default function GalleryScreen() {
           <View style={{ gap: spacing[8] }}>
             <Text style={caption}>NOTIFICATION BELL</Text>
             <NotificationBell onPress={() => setLastPressed('Notification Bell')} />
+          </View>
+        </View>
+
+        {/* Toggle Switch */}
+        <View style={{ gap: spacing[16] }}>
+          <Text style={sectionTitle}>Toggle Switch</Text>
+          <Text style={[typography.body.sm, { color: colors.text.secondary }]}>
+            Toque para ligar e desligar.
+          </Text>
+          <View style={[styles.row, { gap: spacing[24] }]}>
+            <ToggleSwitch value={notifications} onValueChange={setNotifications} accessibilityLabel="Notificações" />
+            <ToggleSwitch value={wifiOnly} onValueChange={setWifiOnly} accessibilityLabel="Baixar treinos no Wi-Fi" />
+          </View>
+          <Text style={caption}>DISABLED</Text>
+          <View style={[styles.row, { gap: spacing[24] }]}>
+            <ToggleSwitch value={false} onValueChange={() => {}} accessibilityLabel="Desligado indisponível" disabled />
+            <ToggleSwitch value onValueChange={() => {}} accessibilityLabel="Ligado indisponível" disabled />
           </View>
         </View>
 

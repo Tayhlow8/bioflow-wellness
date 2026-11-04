@@ -56,5 +56,11 @@ const { colors, spacing, radius, typography } = useTheme();
 - **Edit Badge** virou set: Small (14px, lápis 8) para o Avatar e Large (28px, lápis 14) para a Profile Photo. O Large tem anel de 2px em `background/canvas` para não sumir sobre as iniciais (mesmo surface-2).
 - No código: `ProfilePhoto` com `onPress` vira botão ("Alterar foto" / "Adicionar foto") e mostra o selo; sem `onPress` é só imagem.
 
+## Toggle Switch (03/11/2026)
+- Hover On estava ligado à primitiva `volt/400`; agora usa `accent/pressed` (mesma cor, via token semântico).
+- Foco: o anel estava a 2px do trilho; passou para 3px, como em Button, Icon Button e Text Input.
+- Disabled: opacidade 0,45 → 0,4, igual aos outros componentes (Secondary/Ghost).
+- No código: `role="switch"` com `aria-checked`; Espaço e Enter alternam no navegador; área de toque 44px de altura.
+
 ## Pendência conhecida
 - **42% dos textos das telas (318 de 751) não usam text style** e têm fonte/tamanho fixos — os mais comuns: DM Sans SemiBold 14 (92×), Barlow Condensed Bold 16 (53×), DM Sans SemiBold 10/15/12. Ao implementar, **mapeie para o style mais próximo e sinalize** em vez de criar tamanho novo no código; o ideal é criar/aplicar os styles que faltam no Figma.
