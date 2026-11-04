@@ -25,6 +25,7 @@ const { colors } = useTheme();
 3. Rode `npm run icons` e commite o SVG + o `icons.generated.ts`.
 
 ## Pendências (03/11/2026)
-- `settings` tem duas cores no Figma (trilhos em `ink/200`, botões em `text/primary`), então ficou fora por enquanto. Decidir na Nav Bar: uma cor só, ou o componente aceitar cor secundária.
+- `settings`: tinha duas cores no componente, mas a Nav Bar já o usava com uma cor só. Em 04/11 o componente passou a ter uma cor só e entrou no código.
+- `user`: novo componente no Icon Set (04/11), tirado do ícone de Perfil da Nav Bar Cliente (Feather "user").
 - `more-horizontal`: estava invisível no Figma (traço alinhado por dentro em círculos de 2px). Corrigido em 03/11 (traço centralizado) e reexportado. O "⋯" foi desligado nas 15 telas que o tinham ligado sem aparecer.
 - Os ícones de status bar (signal, wifi, battery) não entram: no app usamos a barra de status do sistema.

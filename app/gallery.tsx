@@ -8,6 +8,7 @@ import { EditBadge } from '@/components/EditBadge';
 import { Header } from '@/components/Header';
 import { Icon, ICON_NAMES } from '@/components/Icon';
 import { IconButton, type IconButtonSize } from '@/components/IconButton';
+import { CLIENT_TABS, NavBar, TRAINER_TABS } from '@/components/NavBar';
 import { NotificationBell } from '@/components/NotificationBell';
 import { RootHeader } from '@/components/RootHeader';
 import { TextInput, type TextInputSize } from '@/components/TextInput';
@@ -61,6 +62,8 @@ export default function GalleryScreen() {
   const [lastPressed, setLastPressed] = useState<string | null>(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('treino123');
+  const [trainerTab, setTrainerTab] = useState<string>('inicio');
+  const [clientTab, setClientTab] = useState<string>('home');
 
   // Figma widths come from the mobile grid: Large = 4 columns, Medium = 3, Small = 2 + one gutter.
   const span = (columns: number) =>
@@ -235,6 +238,18 @@ export default function GalleryScreen() {
             <Text style={caption}>NOTIFICATION BELL</Text>
             <NotificationBell onPress={() => setLastPressed('Notification Bell')} />
           </View>
+        </View>
+
+        {/* Nav Bar */}
+        <View style={{ gap: spacing[16] }}>
+          <Text style={sectionTitle}>Nav Bar</Text>
+          <Text style={[typography.body.sm, { color: colors.text.secondary }]}>
+            Toque nas abas para trocar a aba ativa.
+          </Text>
+          <Text style={caption}>TREINADOR</Text>
+          <NavBar tabs={TRAINER_TABS} activeTab={trainerTab} onTabPress={setTrainerTab} />
+          <Text style={caption}>CLIENTE</Text>
+          <NavBar tabs={CLIENT_TABS} activeTab={clientTab} onTabPress={setClientTab} />
         </View>
 
         {/* Badge */}
