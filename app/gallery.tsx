@@ -7,6 +7,8 @@ import { Button, type ButtonSize, type ButtonVariant } from '@/components/Button
 import { EditBadge } from '@/components/EditBadge';
 import { ExerciseCard } from '@/components/ExerciseCard';
 import { ProfilePhoto } from '@/components/ProfilePhoto';
+import { PillarCard } from '@/components/PillarCard';
+import { ProgressBar } from '@/components/ProgressBar';
 import { ListGroup, ListRow } from '@/components/ListRow';
 import { Stepper } from '@/components/Stepper';
 import { ToggleSwitch } from '@/components/ToggleSwitch';
@@ -83,6 +85,7 @@ export default function GalleryScreen() {
   const [calories, setCalories] = useState(2200);
   const [sets, setSets] = useState(1);
   const [paused, setPaused] = useState(false);
+  const [exercisesDone, setExercisesDone] = useState(5);
 
   // Figma widths come from the mobile grid: Large = 4 columns, Medium = 3, Small = 2 + one gutter.
   const span = (columns: number) =>
@@ -317,6 +320,41 @@ export default function GalleryScreen() {
           />
           <Text style={caption}>SEM MINIATURA</Text>
           <ExerciseCard state="upcoming" title="Agachamento com deslocamento" subtitle="3 séries · 12 repetições" />
+        </View>
+
+        {/* Pillar Card */}
+        <View style={{ gap: spacing[16] }}>
+          <Text style={sectionTitle}>Pillar Card</Text>
+          <Text style={caption}>TOQUE PARA ABRIR</Text>
+          <PillarCard
+            title="Treinos"
+            subtitle="Seu plano desta semana · 3 de 9 concluídos"
+            thumbnail={SAMPLE_EXERCISE}
+            onPress={() => setLastPressed('Pillar Card · Treinos')}
+          />
+          <Text style={caption}>HOVER</Text>
+          <PillarCard state="hover" title="Treinos" subtitle="Seu plano desta semana · 3 de 9 concluídos" thumbnail={SAMPLE_EXERCISE} />
+          <Text style={caption}>PRESSIONADO</Text>
+          <PillarCard state="pressed" title="Treinos" subtitle="Seu plano desta semana · 3 de 9 concluídos" thumbnail={SAMPLE_EXERCISE} />
+          <Text style={caption}>FOCO</Text>
+          <PillarCard state="focus" title="Treinos" subtitle="Seu plano desta semana · 3 de 9 concluídos" thumbnail={SAMPLE_EXERCISE} />
+          <Text style={caption}>DESABILITADO</Text>
+          <PillarCard state="disabled" title="Treinos" subtitle="Seu plano desta semana · 3 de 9 concluídos" thumbnail={SAMPLE_EXERCISE} />
+          <Text style={caption}>SEM BADGE E SEM CHEVRON</Text>
+          <PillarCard title="Alimentação" subtitle="Metas da semana · 2 de 5" thumbnail={SAMPLE_EXERCISE} showStatusBadge={false} showChevron={false} />
+        </View>
+
+        {/* Progress Bar */}
+        <View style={{ gap: spacing[16] }}>
+          <Text style={sectionTitle}>Progress Bar</Text>
+          <Text style={caption}>CONTÍNUA</Text>
+          <ProgressBar label="Progresso do treino" value={0.6} />
+          <Text style={caption}>SEGMENTADA</Text>
+          <ProgressBar variant="segmented" label="Progresso do treino" completed={5} total={8} />
+          <Text style={caption}>MUDE O VALOR</Text>
+          <Stepper label="Exercícios concluídos" value={exercisesDone} onValueChange={setExercisesDone} min={0} max={8} />
+          <ProgressBar label="Treino de hoje" value={exercisesDone / 8} />
+          <ProgressBar variant="segmented" label="Treino de hoje" completed={exercisesDone} total={8} />
         </View>
 
         {/* Nav Bar */}

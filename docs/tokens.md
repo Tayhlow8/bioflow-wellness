@@ -78,5 +78,17 @@ const { colors, spacing, radius, typography } = useTheme();
 - No Completed, a linha principal não ocupava a largura toda e o check ficava 7px antes da borda; agora alinha com o indicador do Upcoming.
 - Nas telas, 18 inputs têm uma sombra de outra biblioteca (preto a 4%, invisível no fundo escuro). Fica para revisar.
 
+## Pillar Card (12/11/2026, revisado em 10/12/2026)
+- A miniatura ainda tinha a borda tracejada de placeholder; agora é sólida (1.5, border/default, raio 8), igual à do Exercise Card.
+- O Focus media 350×134 porque a borda de foco ficava por fora do card. Agora o card tem 344×128 em todos os estados e o anel é um overlay (2px accent, 3px de folga), como nos outros componentes. No código: `FocusRing`.
+- Chevron passou de 24px para 20px, mesmo tamanho da List Row. Fica centralizado na vertical.
+- Disabled usa o Badge Neutral/Border e opacidade 0.4.
+- Hover existe só como estado visual (o app é touch); em uso real o card alterna Default ↔ Pressed.
+
+## Progress Bar (10/12/2026)
+- Os 8 segmentos da Segmentada tinham 30px fixos e paravam 47px antes do fim da barra (54px na tela de Agenda). Agora dividem a largura toda, com gap 8, igual à Contínua. A trilha da Contínua também acompanha a largura do container.
+- O rótulo estava em DM Sans Medium 14 sem estilo (peso que o app não carrega). Passou a usar **Body/md**; o valor ("60%", "5/8") usa **Title/md**. O cabeçalho cresceu 4px (altura de linha 22).
+- No código: `<ProgressBar value={0.6} />` (Contínua, 0 a 1) e `<ProgressBar variant="segmented" completed={5} total={8} />`. O texto da direita sai do valor; `valueLabel` troca se precisar. Tem `role="progressbar"` com mínimo, máximo e valor atual para leitores de tela, e a barra contínua anima a mudança em 200ms.
+
 ## Pendência conhecida
 - **42% dos textos das telas (318 de 751) não usam text style** e têm fonte/tamanho fixos — os mais comuns: DM Sans SemiBold 14 (92×), Barlow Condensed Bold 16 (53×), DM Sans SemiBold 10/15/12. Ao implementar, **mapeie para o style mais próximo e sinalize** em vez de criar tamanho novo no código; o ideal é criar/aplicar os styles que faltam no Figma.
