@@ -37,3 +37,6 @@ yarn-error.*
 .DS_Store
 Thumbs.db
 *.pem
+
+# imagens de comparação que o app do Claude salva aqui
+Claude outputs/

@@ -29,7 +29,7 @@ export type ExerciseCardProps = ExerciseCardBase &
         state: 'active';
         /** e.g. "00:32". */
         timer: string;
-        /** Timer button label, e.g. "Pausar" / "Retomar" (shown uppercase). */
+        /** Timer button label, e.g. "Pausar" / "Retomar". */
         actionLabel: string;
         onActionPress: () => void;
       }

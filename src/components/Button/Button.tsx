@@ -12,6 +12,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 import { Image, type ImageProps } from 'expo-image';
+import { Icon, type IconName } from '@/components/Icon';
 import {
   BORDER_WIDTH,
   DISABLED_OPACITY,
@@ -24,7 +25,8 @@ import {
 import { useTheme, type Tokens } from '@/theme';
 
 // Figma: BioFlow › Buttons › "Button" (component set 66:48).
-// Figma "Style" → variant, "Size" → size, "State" → disabled / loading props.
+// Figma "Style" → variant, "Size" → size, "State" → disabled / loading props,
+// "❖ Icon Leading" + "🡠 Icon Leading" → icon.
 // Pressed and Focus come from the Pressable at runtime, never from props.
 // Hover is intentionally not implemented: mobile has no hover (see .cursor/rules/10-design-tokens.mdc).
 
@@ -32,8 +34,10 @@ export type ButtonVariant = SurfaceVariant;
 export type ButtonSize = 'large' | 'medium' | 'small';
 
 export type ButtonProps = {
-  /** Button text. Any casing works: it is rendered uppercase, as in Figma. */
+  /** Button text in sentence case ("Iniciar treino"). Shown as written: no uppercase transform. */
   label: string;
+  /** Optional icon before the label, in the label color (Figma "Icon Leading"). Write the label without "+": use icon="plus". */
+  icon?: IconName;
   onPress?: (event: GestureResponderEvent) => void;
   /** Figma "Style". */
   variant?: ButtonVariant;
@@ -75,6 +79,7 @@ const SPINNER: Record<ButtonVariant, Record<ButtonSize, SpinnerSource>> = {
   },
 };
 const SPINNER_SIZE: Record<ButtonSize, number> = { large: 20, medium: 18, small: 14 };
+const ICON_SIZE: Record<ButtonSize, number> = { large: 20, medium: 18, small: 16 };
 
 function getSizeStyle(tokens: Tokens, size: ButtonSize) {
   const { spacing, typography } = tokens;
@@ -101,6 +106,7 @@ function getLabelColor(colors: Tokens['colors'], variant: ButtonVariant, disable
 
 export function Button({
   label,
+  icon,
   onPress,
   variant = 'primary',
   size = 'large',
@@ -113,11 +119,12 @@ export function Button({
   style,
 }: ButtonProps) {
   const tokens = useTheme();
-  const { colors, radius, grid } = tokens;
+  const { colors, radius, grid, spacing } = tokens;
   const { focused, onFocus, onBlur } = useKeyboardFocus();
 
   const sizeStyle = getSizeStyle(tokens, size);
   const inactive = disabled || loading;
+  const labelColor = getLabelColor(colors, variant, disabled);
   const fullWidthMax =
     grid.mobile.columns * grid.mobile.columnWidth + (grid.mobile.columns - 1) * grid.mobile.gutter;
 
@@ -141,22 +148,28 @@ export function Button({
             borderRadius: radius.full,
             paddingHorizontal: sizeStyle.paddingH - BORDER_WIDTH,
             paddingVertical: sizeStyle.paddingV - BORDER_WIDTH,
+            gap: spacing[12],
             backgroundColor: c.background,
             borderColor: c.border,
             opacity: disabled ? DISABLED_OPACITY[variant] : 1,
           },
-          fullWidth ? { alignSelf: 'stretch', maxWidth: fullWidthMax } : styles.hug,
+          // Full width up to the 4-column grid (344), centered when the container is wider.
+          fullWidth ? { width: '100%', maxWidth: fullWidthMax, alignSelf: 'center' } : styles.hug,
           style,
         ];
       }}
     >
       <FocusRing visible={focused && !inactive} />
+      {icon ? (
+        <View style={loading && styles.hidden}>
+          <Icon name={icon} size={ICON_SIZE[size]} color={labelColor} />
+        </View>
+      ) : null}
       <Text
         numberOfLines={1}
         style={[
           sizeStyle.text,
-          styles.label,
-          { color: getLabelColor(colors, variant, disabled) },
+          { color: labelColor },
           loading && styles.hidden,
         ]}
       >
@@ -199,9 +212,6 @@ function Spinner({ source, size }: { source: SpinnerSource; size: number }) {
 const styles = StyleSheet.create({
   hug: {
     alignSelf: 'flex-start',
-  },
-  label: {
-    textTransform: 'uppercase',
   },
   hidden: {
     opacity: 0,

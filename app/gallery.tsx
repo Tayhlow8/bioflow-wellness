@@ -1,23 +1,32 @@
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { router } from 'expo-router';
 import { Avatar, type AvatarSize } from '@/components/Avatar';
 import { Badge, type BadgeColor, type BadgeVariant } from '@/components/Badge';
+import { BottomSheet } from '@/components/BottomSheet';
 import { Button, type ButtonSize, type ButtonVariant } from '@/components/Button';
+import { ConfirmationScreen } from '@/components/ConfirmationScreen';
 import { EditBadge } from '@/components/EditBadge';
 import { ExerciseCard } from '@/components/ExerciseCard';
+import { ExerciseRow } from '@/components/ExerciseRow';
 import { ProfilePhoto } from '@/components/ProfilePhoto';
 import { PillarCard } from '@/components/PillarCard';
 import { ProgressBar } from '@/components/ProgressBar';
 import { ListGroup, ListRow } from '@/components/ListRow';
 import { Stepper } from '@/components/Stepper';
 import { ToggleSwitch } from '@/components/ToggleSwitch';
+import { WorkoutCard } from '@/components/WorkoutCard';
 import { Header } from '@/components/Header';
+import { HintBanner } from '@/components/HintBanner';
 import { Icon, ICON_NAMES } from '@/components/Icon';
 import { IconButton, type IconButtonSize } from '@/components/IconButton';
 import { CLIENT_TABS, NavBar, TRAINER_TABS } from '@/components/NavBar';
 import { NotificationBell } from '@/components/NotificationBell';
 import { RootHeader } from '@/components/RootHeader';
+import { SheetOption } from '@/components/SheetOption';
+import { SlotChip } from '@/components/SlotChip';
+import { StatCard } from '@/components/StatCard';
 import { TextInput, type TextInputSize } from '@/components/TextInput';
 import { useTheme } from '@/theme';
 
@@ -67,13 +76,41 @@ const SAMPLE_PHOTO = require('../assets/images/sample-avatar.png');
 // Sample exercise thumbnail: the same image used in the Figma Exercise Card.
 const SAMPLE_EXERCISE = require('../assets/images/sample-exercise.png');
 
+// Texts of the Figma "Confirmação" variants (Tipo = Treino / Dieta / Consulta).
+const CONFIRMATIONS = {
+  Treino: {
+    title: 'Treino enviado!',
+    message: '“Força Upper Body” foi enviado para Ana e Bruno. Eles já podem treinar — inclusive offline.',
+    statusTitle: 'Entregue no app',
+    statusDetail: '2 alunos notificados · disponível offline',
+    primary: 'Ver na Biblioteca',
+    secondary: 'Acompanhar progresso',
+  },
+  Dieta: {
+    title: 'Dieta enviada!',
+    message: '“Dieta Cutting” foi enviada para Marina. Ela já pode acompanhar — inclusive offline.',
+    statusTitle: 'Entregue no app',
+    statusDetail: 'Marina notificada · disponível offline',
+    primary: 'Ver na Biblioteca',
+    secondary: 'Acompanhar progresso',
+  },
+  Consulta: {
+    title: 'Consulta agendada!',
+    message: 'A consulta com Marina foi agendada. Ela receberá um lembrete automático antes do horário.',
+    statusTitle: 'Adicionada à agenda',
+    statusDetail: 'Marina notificada · lembrete 1h antes',
+    primary: 'Ver na agenda',
+    secondary: 'Voltar ao início',
+  },
+} as const;
+
 const ICON_BUTTON_STATES: { key: string; title: string; disabled?: boolean }[] = [
   { key: 'default', title: 'Default' },
   { key: 'disabled', title: 'Disabled', disabled: true },
 ];
 
 export default function GalleryScreen() {
-  const { colors, spacing, typography, grid } = useTheme();
+  const { colors, spacing, radius, typography, grid } = useTheme();
   const [lastPressed, setLastPressed] = useState<string | null>(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('treino123');
@@ -85,7 +122,13 @@ export default function GalleryScreen() {
   const [calories, setCalories] = useState(2200);
   const [sets, setSets] = useState(1);
   const [paused, setPaused] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const [exercisesDone, setExercisesDone] = useState(5);
+  const [hintVisible, setHintVisible] = useState(true);
+  const [slot, setSlot] = useState('10:00');
+  const [focusAreas, setFocusAreas] = useState<string[]>(['Peito', 'Ombros']);
+  const [listFilter, setListFilter] = useState('Todos');
+  const [confirmation, setConfirmation] = useState<keyof typeof CONFIRMATIONS>('Treino');
 
   // Figma widths come from the mobile grid: Large = 4 columns, Medium = 3, Small = 2 + one gutter.
   const span = (columns: number) =>
@@ -117,6 +160,7 @@ export default function GalleryScreen() {
           <Text style={[typography.body.sm, { color: colors.text.secondary }]}>
             {lastPressed ? `Último toque: ${lastPressed}` : 'Nenhum toque ainda.'}
           </Text>
+          <Button label="Abrir tela Início (treinador)" variant="secondary" size="medium" onPress={() => router.push('/inicio')} />
         </View>
 
         {/* Button */}
@@ -152,6 +196,23 @@ export default function GalleryScreen() {
               fullWidth
               onPress={() => setLastPressed('Button Primary · Full width')}
             />
+          </View>
+          <View style={{ gap: spacing[8] }}>
+            <Text style={caption}>COM ÍCONE (ICON LEADING)</Text>
+            {VARIANTS.map((variant) => (
+              <View key={variant.value} style={[styles.row, { gap: spacing[12] }]}>
+                {SIZES.map((size) => (
+                  <Button
+                    key={size.value}
+                    label="Criar novo"
+                    icon="plus"
+                    variant={variant.value}
+                    size={size.value}
+                    onPress={() => setLastPressed(`Button ${variant.title} · ${size.title} · com ícone`)}
+                  />
+                ))}
+              </View>
+            ))}
           </View>
         </View>
 
@@ -355,6 +416,219 @@ export default function GalleryScreen() {
           <Stepper label="Exercícios concluídos" value={exercisesDone} onValueChange={setExercisesDone} min={0} max={8} />
           <ProgressBar label="Treino de hoje" value={exercisesDone / 8} />
           <ProgressBar variant="segmented" label="Treino de hoje" completed={exercisesDone} total={8} />
+        </View>
+
+        {/* Hint Banner */}
+        <View style={{ gap: spacing[16] }}>
+          <Text style={sectionTitle}>Hint Banner</Text>
+          <Text style={caption}>INTENÇÕES</Text>
+          {(['info', 'success', 'warning', 'danger', 'accent'] as const).map((intent) => (
+            <HintBanner
+              key={intent}
+              intent={intent}
+              message="Dica: preencha os campos obrigatórios para publicar o treino."
+              onDismiss={() => setLastPressed(`Hint Banner · fechar (${intent})`)}
+            />
+          ))}
+          <Text style={caption}>OFFLINE · ÍCONE TROCADO, SEM FECHAR</Text>
+          <HintBanner intent="accent" icon="wifi-off" message="Você está offline · progresso salvo neste aparelho" />
+          <Text style={caption}>TOQUE NO X PARA FECHAR</Text>
+          {hintVisible ? (
+            <HintBanner message="Adicione exercícios no próximo passo" onDismiss={() => setHintVisible(false)} />
+          ) : (
+            <Button label="Mostrar de novo" variant="ghost" size="small" onPress={() => setHintVisible(true)} style={{ alignSelf: 'flex-start' }} />
+          )}
+        </View>
+
+        {/* WorkoutCard */}
+        <View style={{ gap: spacing[16] }}>
+          <Text style={sectionTitle}>WorkoutCard</Text>
+          <Text style={caption}>PUBLICADO · TOQUE PARA ABRIR</Text>
+          <WorkoutCard
+            title="Força Upper Body — Semana 1"
+            exercises={6}
+            durationMinutes={45}
+            assignedCount={12}
+            onPress={() => setLastPressed('WorkoutCard · Força Upper Body')}
+          />
+          <Text style={caption}>RASCUNHO</Text>
+          <WorkoutCard
+            status="draft"
+            title="Mobilidade Matinal"
+            exercises={4}
+            durationMinutes={15}
+            assignedCount={0}
+            onPress={() => setLastPressed('WorkoutCard · Mobilidade Matinal')}
+          />
+          <Text style={caption}>SINGULAR · TÍTULO LONGO</Text>
+          <WorkoutCard
+            title="Alongamento pós-treino para corredores de longa distância"
+            exercises={1}
+            durationMinutes={10}
+            assignedCount={1}
+            onPress={() => setLastPressed('WorkoutCard · Alongamento')}
+          />
+        </View>
+
+        {/* SheetOption */}
+        <View style={{ gap: spacing[16] }}>
+          <Text style={sectionTitle}>SheetOption</Text>
+          <Text style={caption}>BOTTOM SHEET · CRIAR NOVO</Text>
+          <View style={{ gap: spacing[12] }}>
+            <SheetOption
+              icon="dumbbell"
+              title="Nova prescrição de treino"
+              subtitle="Monte e envie um treino para seus alunos"
+              onPress={() => setLastPressed('SheetOption · Nova prescrição de treino')}
+            />
+            <SheetOption
+              icon="utensils"
+              title="Nova dieta"
+              subtitle="Crie um plano alimentar personalizado"
+              onPress={() => setLastPressed('SheetOption · Nova dieta')}
+            />
+            <SheetOption
+              icon="calendar"
+              title="Agendar consulta"
+              subtitle="Marque um horário com um aluno"
+              onPress={() => setLastPressed('SheetOption · Agendar consulta')}
+            />
+          </View>
+        </View>
+
+        {/* Bottom Sheet */}
+        <View style={{ gap: spacing[16] }}>
+          <Text style={sectionTitle}>Bottom Sheet</Text>
+          <Text style={caption}>FECHA TOCANDO FORA, NO PUXADOR, ARRASTANDO PARA BAIXO OU COM ESC</Text>
+          <Button
+            label="Abrir menu Criar novo"
+            variant="secondary"
+            size="medium"
+            onPress={() => setSheetOpen(true)}
+            testID="gallery-open-sheet"
+          />
+          <BottomSheet
+            visible={sheetOpen}
+            onClose={() => setSheetOpen(false)}
+            title="Criar novo"
+            testID="gallery-sheet"
+          >
+            <SheetOption
+              icon="dumbbell"
+              title="Nova prescrição de treino"
+              subtitle="Monte e envie um treino para seus alunos"
+              onPress={() => {
+                setLastPressed('Bottom Sheet · Nova prescrição de treino');
+                setSheetOpen(false);
+              }}
+            />
+            <SheetOption
+              icon="utensils"
+              title="Nova dieta"
+              subtitle="Crie um plano alimentar personalizado"
+              onPress={() => {
+                setLastPressed('Bottom Sheet · Nova dieta');
+                setSheetOpen(false);
+              }}
+            />
+            <SheetOption
+              icon="calendar"
+              title="Agendar consulta"
+              subtitle="Marque um horário com um aluno"
+              onPress={() => {
+                setLastPressed('Bottom Sheet · Agendar consulta');
+                setSheetOpen(false);
+              }}
+            />
+          </BottomSheet>
+        </View>
+
+        {/* ExerciseRow */}
+        <View style={{ gap: spacing[16] }}>
+          <Text style={sectionTitle}>ExerciseRow</Text>
+          <Text style={caption}>MONTAR TREINO · TOQUE NO ⋯</Text>
+          <View style={{ gap: spacing[8] }}>
+            <ExerciseRow
+              title="Supino Reto"
+              detail="4 séries · 10 reps · 60s desc."
+              onMenuPress={() => setLastPressed('ExerciseRow · ⋯ Supino Reto')}
+            />
+            <ExerciseRow
+              title="Agachamento búlgaro com halteres e pausa"
+              detail="3 séries · 8 reps por perna · 90s desc."
+              onMenuPress={() => setLastPressed('ExerciseRow · ⋯ Agachamento búlgaro')}
+            />
+            <ExerciseRow
+              hasVideo={false}
+              title="Prancha lateral"
+              detail="3 séries · 30s"
+              onMenuPress={() => setLastPressed('ExerciseRow · ⋯ Prancha lateral')}
+            />
+          </View>
+          <Text style={caption}>LINHA TOCÁVEL, SEM MENU</Text>
+          <ExerciseRow title="Remada Curvada" detail="4 séries · 10 reps" onPress={() => setLastPressed('ExerciseRow · Remada Curvada')} />
+        </View>
+
+        {/* SlotChip */}
+        <View style={{ gap: spacing[16] }}>
+          <Text style={sectionTitle}>SlotChip</Text>
+          <Text style={caption}>HORÁRIO · UMA ESCOLHA</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing[8] }}>
+            {['08:00', '09:00', '10:00', '11:00', '14:00', '15:00'].map((t) => (
+              <SlotChip key={t} label={t} selected={slot === t} onPress={() => setSlot(t)} />
+            ))}
+          </View>
+          <Text style={caption}>FOCO · VÁRIAS ESCOLHAS</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing[8] }}>
+            {['Peito', 'Costas', 'Ombros', 'Braços', 'Pernas', 'Core'].map((m) => (
+              <SlotChip
+                key={m}
+                label={m}
+                selectionMode="multiple"
+                selected={focusAreas.includes(m)}
+                onPress={() => setFocusAreas((cur) => (cur.includes(m) ? cur.filter((x) => x !== m) : [...cur, m]))}
+              />
+            ))}
+          </View>
+          <Text style={caption}>FILTRO DE LISTA (S4)</Text>
+          <View style={{ flexDirection: 'row', gap: spacing[8] }}>
+            {['Todos', 'Publicados', 'Rascunhos'].map((f) => (
+              <SlotChip key={f} label={f} selected={listFilter === f} onPress={() => setListFilter(f)} />
+            ))}
+          </View>
+        </View>
+
+        {/* ConfirmationScreen */}
+        <View style={{ gap: spacing[16] }}>
+          <Text style={sectionTitle}>Confirmação</Text>
+          <View style={{ flexDirection: 'row', gap: spacing[8] }}>
+            {(Object.keys(CONFIRMATIONS) as (keyof typeof CONFIRMATIONS)[]).map((k) => (
+              <SlotChip key={k} label={k} selected={confirmation === k} onPress={() => setConfirmation(k)} />
+            ))}
+          </View>
+          <View
+            testID="confirmation-frame"
+            style={{ height: 760, borderRadius: radius[24], overflow: 'hidden', borderWidth: 1, borderColor: colors.border.subtle }}
+          >
+            <ConfirmationScreen
+              title={CONFIRMATIONS[confirmation].title}
+              message={CONFIRMATIONS[confirmation].message}
+              statusTitle={CONFIRMATIONS[confirmation].statusTitle}
+              statusDetail={CONFIRMATIONS[confirmation].statusDetail}
+              primaryAction={{ label: CONFIRMATIONS[confirmation].primary, onPress: () => setLastPressed(`Confirmação · ${CONFIRMATIONS[confirmation].primary}`) }}
+              secondaryAction={{ label: CONFIRMATIONS[confirmation].secondary, onPress: () => setLastPressed(`Confirmação · ${CONFIRMATIONS[confirmation].secondary}`) }}
+            />
+          </View>
+        </View>
+
+        {/* StatCard */}
+        <View style={{ gap: spacing[16] }}>
+          <Text style={sectionTitle}>StatCard</Text>
+          <View style={{ flexDirection: 'row', gap: spacing[8] }}>
+            <StatCard value={12} label="Treinos" style={{ flex: 1 }} />
+            <StatCard value={34} label="Alunos" style={{ flex: 1 }} />
+            <StatCard value={8} label="Publicados" style={{ flex: 1 }} />
+          </View>
         </View>
 
         {/* Nav Bar */}

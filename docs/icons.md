@@ -29,3 +29,11 @@ const { colors } = useTheme();
 - `user`: novo componente no Icon Set (03/11), tirado do ícone de Perfil da Nav Bar Cliente (Feather "user").
 - `more-horizontal`: estava invisível no Figma (traço alinhado por dentro em círculos de 2px). Corrigido em 03/11 (traço centralizado) e reexportado. O "⋯" foi desligado nas 15 telas que o tinham ligado sem aparecer.
 - Os ícones de status bar (signal, wifi, battery) não entram: no app usamos a barra de status do sistema.
+
+## Novos em 10/12/2026
+- `info`, `alert-triangle`, `alert-circle`: ícones do Hint Banner (Info/Accent, Warning, Danger). Feather, traço 2.
+- `wifi-off`: aviso de modo offline (Hint Banner Accent na tela O1).
+- `clock`: duração no WorkoutCard (16px).
+- `utensils` e `calendar`: Nova dieta e Agendar consulta no SheetOption. Eram os ic/dieta e ic/consulta da página Screens; viraram ícones do Icon Set.
+- Os componentes principais ficam na página "Status Bar" do Figma, junto dos outros ícones; o Icon Set mostra instâncias deles.
+- Todos os ícones de 24px agora escalam o desenho quando a instância muda de tamanho. Para o traço acompanhar também (como no código), redimensione a instância pela escala (tecla K no Figma) em vez de mudar largura e altura.

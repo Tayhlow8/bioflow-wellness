@@ -11,6 +11,7 @@ export const colors = {
     surface1: "#111117",
     surface2: "#18181f",
     surface3: "#21212b",
+    overlay: "#0000008c",
   },
   accent: {
     default: "#c8ff57",
