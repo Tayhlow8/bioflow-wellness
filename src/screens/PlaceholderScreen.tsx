@@ -21,7 +21,7 @@ export function PlaceholderScreen({ title, root = false }: PlaceholderScreenProp
     <SafeAreaView edges={['top']} style={[styles.screen, { backgroundColor: colors.background.canvas }]}>
       {root ? <RootHeader title={title} /> : <Header title={title} onBack={() => router.back()} />}
       <View style={[styles.divider, { backgroundColor: colors.border.subtle }]} />
-      <View style={{ padding: spacing[20] }}>
+      <View style={{ padding: spacing[16] }}>
         <HintBanner message={`A tela "${title}" ainda não foi montada no código.`} />
       </View>
     </SafeAreaView>

@@ -47,7 +47,7 @@ export type ButtonProps = {
   disabled?: boolean;
   /** Figma State=Loading: shows the spinner, keeps the width and blocks presses. */
   loading?: boolean;
-  /** Full-width CTA: stretches up to the 4-column mobile grid (344). Default is hug. */
+  /** Figma "Full Width": fills the width of its container (the screen margins set it). Default is hug. */
   fullWidth?: boolean;
   accessibilityLabel?: string;
   accessibilityHint?: string;
@@ -119,14 +119,12 @@ export function Button({
   style,
 }: ButtonProps) {
   const tokens = useTheme();
-  const { colors, radius, grid, spacing } = tokens;
+  const { colors, radius, spacing } = tokens;
   const { focused, onFocus, onBlur } = useKeyboardFocus();
 
   const sizeStyle = getSizeStyle(tokens, size);
   const inactive = disabled || loading;
   const labelColor = getLabelColor(colors, variant, disabled);
-  const fullWidthMax =
-    grid.mobile.columns * grid.mobile.columnWidth + (grid.mobile.columns - 1) * grid.mobile.gutter;
 
   return (
     <Pressable
@@ -153,8 +151,7 @@ export function Button({
             borderColor: c.border,
             opacity: disabled ? DISABLED_OPACITY[variant] : 1,
           },
-          // Full width up to the 4-column grid (344), centered when the container is wider.
-          fullWidth ? { width: '100%', maxWidth: fullWidthMax, alignSelf: 'center' } : styles.hug,
+          fullWidth ? styles.fill : styles.hug,
           style,
         ];
       }}
@@ -212,6 +209,9 @@ function Spinner({ source, size }: { source: SpinnerSource; size: number }) {
 const styles = StyleSheet.create({
   hug: {
     alignSelf: 'flex-start',
+  },
+  fill: {
+    alignSelf: 'stretch',
   },
   hidden: {
     opacity: 0,

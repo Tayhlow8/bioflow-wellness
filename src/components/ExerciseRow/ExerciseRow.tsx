@@ -7,7 +7,10 @@ import { useTheme } from '@/theme';
 
 // Figma: BioFlow › ExerciseRow (component set 836:2230, page Screens).
 // Figma "Vídeo" → hasVideo: Com vídeo (Badge Success "Vídeo") / Sem vídeo (Badge Warning "Sem vídeo").
-// "Título" / "Detalhe" → title / detail. The ⋯ menu shows when onMenuPress is set.
+// "Título" / "Detalhe" → title / detail. "Ação": Menu = onMenuPress (⋯); Selecionar / Selecionado /
+// No treino = selection (library picker: check circle, accent border when selected, "No treino" badge).
+
+export type ExerciseRowSelection = 'unselected' | 'selected' | 'inWorkout';
 
 export type ExerciseRowProps = {
   title: string;
@@ -19,6 +22,11 @@ export type ExerciseRowProps = {
   onPress?: () => void;
   /** Edit / remove menu (⋯). */
   onMenuPress?: () => void;
+  /**
+   * Library picker. 'unselected' / 'selected': the row is a checkbox (pass onPress to toggle).
+   * 'inWorkout': already in the workout, shows "No treino" and can't be chosen (no onPress).
+   */
+  selection?: ExerciseRowSelection;
   testID?: string;
   /** Outer positioning only. The row fills the width of its parent. */
   style?: StyleProp<ViewStyle>;
@@ -30,6 +38,11 @@ const PLAY_SIZE = 24;
 const MENU_SIZE = 20;
 // Grows the 20px menu icon to a 44px touch target.
 const MENU_HIT_SLOP = (44 - MENU_SIZE) / 2;
+const CHECK_SIZE = 20;
+const CHECK_ICON_SIZE = 14;
+const CHECK_BORDER_WIDTH = 1.5;
+/** Figma "No treino": photo and texts at 40%. */
+const IN_WORKOUT_OPACITY = 0.4;
 
 export function ExerciseRow({
   title,
@@ -37,6 +50,7 @@ export function ExerciseRow({
   hasVideo = true,
   onPress,
   onMenuPress,
+  selection,
   testID,
   style,
 }: ExerciseRowProps) {
@@ -46,13 +60,18 @@ export function ExerciseRow({
   const [pressing, setPressing] = useState(false);
 
   const videoLabel = hasVideo ? 'Vídeo' : 'Sem vídeo';
+  const choosing = selection === 'unselected' || selection === 'selected';
+  const selected = selection === 'selected';
+  const inWorkout = selection === 'inWorkout';
+  const a11yLabel = `${title}, ${detail}, ${hasVideo ? 'com vídeo' : 'sem vídeo'}${inWorkout ? ', já está no treino' : ''}`;
+  const dimmed = inWorkout ? { opacity: IN_WORKOUT_OPACITY } : null;
 
   const content = (
     <>
-      <View style={[styles.thumb, { borderRadius: radius[8], backgroundColor: colors.background.surface3 }]}>
+      <View style={[styles.thumb, { borderRadius: radius[8], backgroundColor: colors.background.surface3 }, dimmed]}>
         <Icon name="play" size={PLAY_SIZE} color={colors.accent.default} />
       </View>
-      <View style={[styles.texts, { gap: spacing[4] }]}>
+      <View style={[styles.texts, { gap: spacing[4] }, dimmed]}>
         <Text numberOfLines={1} style={[typography.title.md, { color: colors.text.primary }]}>
           {title}
         </Text>
@@ -61,8 +80,25 @@ export function ExerciseRow({
         </Text>
       </View>
       <View style={[styles.right, { gap: spacing[8] }]}>
-        <Badge label={videoLabel} color={hasVideo ? 'success' : 'warning'} variant="fill" size="small" />
-        {onMenuPress ? (
+        {inWorkout ? (
+          <Badge label="No treino" color="neutral" variant="border" size="small" />
+        ) : (
+          <Badge label={videoLabel} color={hasVideo ? 'success' : 'warning'} variant="fill" size="small" />
+        )}
+        {choosing ? (
+          <View
+            style={[
+              styles.check,
+              { borderRadius: radius.full },
+              selected
+                ? { backgroundColor: colors.accent.default }
+                : { borderWidth: CHECK_BORDER_WIDTH, borderColor: colors.border.default },
+            ]}
+          >
+            {selected ? <Icon name="check" size={CHECK_ICON_SIZE} color={colors.text.onAccent} /> : null}
+          </View>
+        ) : null}
+        {onMenuPress && !selection ? (
           <Pressable
             role="button"
             accessibilityLabel={`Mais opções para ${title}`}
@@ -88,7 +124,7 @@ export function ExerciseRow({
       borderRadius: radius[12],
       // Code-only: pressed like the Pillar Card (Figma has no pressed state here).
       backgroundColor: pressing ? colors.background.surface3 : colors.background.surface2,
-      borderColor: pressing ? colors.accent.subtle : colors.border.subtle,
+      borderColor: selected ? colors.accent.default : pressing ? colors.accent.subtle : colors.border.subtle,
     },
   ];
 
@@ -97,7 +133,8 @@ export function ExerciseRow({
       <View
         testID={testID}
         accessible={!onMenuPress}
-        accessibilityLabel={`${title}, ${detail}, ${hasVideo ? 'com vídeo' : 'sem vídeo'}`}
+        aria-disabled={inWorkout || undefined}
+        accessibilityLabel={a11yLabel}
         style={[rowStyle, style]}
       >
         {content}
@@ -108,8 +145,9 @@ export function ExerciseRow({
   return (
     <Pressable
       testID={testID}
-      role="button"
-      accessibilityLabel={`${title}, ${detail}, ${hasVideo ? 'com vídeo' : 'sem vídeo'}`}
+      role={choosing ? 'checkbox' : 'button'}
+      aria-checked={choosing ? selected : undefined}
+      accessibilityLabel={a11yLabel}
       onPress={onPress}
       onPressIn={() => setPressing(true)}
       onPressOut={() => setPressing(false)}
@@ -142,6 +180,12 @@ const styles = StyleSheet.create({
   },
   right: {
     alignItems: 'flex-end',
+  },
+  check: {
+    width: CHECK_SIZE,
+    height: CHECK_SIZE,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   menu: {
     width: MENU_SIZE,

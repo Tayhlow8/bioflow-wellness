@@ -148,7 +148,7 @@ const { colors, spacing, radius, typography } = useTheme();
 - Os cards de números da S4 (12 Treinos / 34 Alunos / 8 Publicados) eram feitos à mão (surface-1, Barlow 24px sem estilo, 100px fixos). Viraram o componente **StatCard**: surface-2, número em **Numeric/lg** (28px, accent), rótulo Body/sm, padding 12, raio 12, altura pelo conteúdo (80px). Em linha: `flex: 1` e espaço 8.
 - Telas raiz usam **RootHeader** (regra do projeto): S4 Início e S5 Alunos trocaram o Header centralizado pelo RootHeader (título à esquerda + sino), no Figma e no código.
 - "Olá, Felipe" passou de Barlow 26px sem estilo para **Heading/lg**.
-- Button `fullWidth`: continua limitado aos 344px do grid, mas agora fica **centralizado** quando o espaço é maior (antes sobrava espaço só à direita).
+- Button `fullWidth`: ~~limitado aos 344px do grid, centralizado~~ — mudou na rodada do Novo Treino: agora ocupa a largura do conteúdo (ver abaixo).
 
 ## Menu "Criar novo" (Bottom Sheet) e ícone no Button (10/12/2026)
 - **Token novo `background/overlay`** (preto 55%, primitivo `obsidian/overlay`): fundo escurecido atrás de menus que sobem de baixo e de diálogos. Antes era preto 55% digitado à mão no Figma.
@@ -164,6 +164,87 @@ const { colors, spacing, radius, typography } = useTheme();
   - Ao trocar o ícone no Figma, a cor volta à original do ícone: pinte com a mesma cor do texto do botão.
   - Removidas do Button as propriedades soltas que não mexiam em nada (segundo "Label" e o par "Icon Trailing").
 - **S4:** o botão "+  Novo Treino" virou **"Criar novo" com ícone +**, porque abre o menu com treino, dieta e consulta.
+
+## Novo Treino, TemplateCard, Bottom Bar e margem 16 (10/12/2026)
+- **Margem lateral das telas = 16** em todas. Alinha o conteúdo com o voltar e o título do Header. S2, S3 e S4 usavam 20 e mudaram no Figma; a S4 mudou no código. O menu que sobe de baixo continua com 20.
+- **Button `fullWidth`** agora ocupa a largura do conteúdo, como o "Full Width" do Figma (antes parava em 344 e sobrava espaço dos lados).
+- **TemplateCard** (`src/components/TemplateCard`, Figma 852:2248): card de "Começar de um modelo". Era feito à mão com raio 14 e ícone desenhado solto. (Correção: o quadrado do ícone estava certo. No Figma, uma cor com transparência ligada a variável mostra a transparência como "opacidade" do preenchimento — não era transparência dobrada.)
+  - Agora segue o padrão dos cards: surface-2, borda border/subtle, raio 12, padding 12, espaço 8, título Title/md, detalhe Body/sm, ícone dumbbell 20 num quadrado 36 accent/subtle, largura 150.
+  - Tipo "Criar do zero": fundo canvas, borda border/default, ícone plus num quadrado surface-2, texto fixo "Criar do zero / Comece em branco". Antes tinha outra altura e um "+" digitado.
+  - Selecionado = borda accent. Escolha única (radio). Pressionado (só no código): surface-3 com borda accent/subtle.
+- **Bottom Bar** (`src/components/BottomBar`, Figma 852:2274): rodapé fixo com a ação da tela. surface-1, linha no topo border/subtle, padding 12 em cima e 16 dos lados, 12 entre botões. Embaixo, a área segura do aparelho (mínimo 12); no Figma é o "Home Indicator" (22 + 12 = 34).
+  - Substituiu os rodapés feitos à mão de S2, S3, Novo Treino, Montar Treino e Biblioteca vazia, que tinham dois desenhos diferentes. As ligações do protótipo nos botões foram mantidas.
+- **FormSection** (`src/components/FormSection`, só no código): rótulo da seção em Label/sm + conteúdo 12 abaixo (chips em linha com quebra, 8 entre eles). Também dá nome ao grupo para leitor de tela. O aviso de erro segue o do Text Input (Body/sm vermelho, sem ícone).
+- Os rótulos de seção do Novo Treino estavam sem estilo (DM Sans 10 solto) e passaram para **Label/sm**. O espaço rótulo → conteúdo e entre os cards era 10 e passou para **12**.
+- **Text Input**:
+  - A linha do rótulo agora abraça o texto (13px). No Figma ela só tem 20 quando o ícone ⓘ aparece, e o código ainda não tem esse ícone. Antes todo campo com rótulo ficava 7px mais alto que no Figma.
+  - Com `multiline` (Observações), o campo tem duas linhas e o texto começa em cima.
+- Botões com "+" digitado no texto viraram ícone + do Button no Figma: S2 "Adicionar exercício", S5 "Convidar aluno", Enviar Treino "Convidar novo aluno", Revisar Dieta "Adicionar refeição".
+- No Figma, TemplateCard e Bottom Bar não contam a borda no layout ("strokes included in layout" desligado), para o padding medir 12 como nos outros cards.
+
+## Montar Treino, menu do exercício e List Row de ação (10/12/2026)
+- **Card do topo → SummaryCard** (`src/components/SummaryCard`, só no código; no Figma é um frame). Padding 14 → 12 e ganhou a borda border/subtle, como os outros cards. Mostra o **nome do treino** digitado no Novo Treino e "Modelo Full Body A · 6 exercícios" (ou "Treino em branco · N exercícios"). A contagem acompanha quando o treinador remove um exercício.
+- "EXERCÍCIOS" estava sem estilo → **Label/sm**, com 12 até a lista e a contagem à direita (`FormSection` ganhou `trailing`).
+- **Espaço entre ExerciseRows: 10 → 12**, no Montar Treino e no Detalhe do Treino.
+- "+ Adicionar exercício" era um contorno feito à mão (borda 1.5, raio 10, 45px, "+" digitado). Virou **Button Secondary com ícone +**, largura total, como na S2. No protótipo, leva à S2.
+- **Menu ⋯ do exercício** (desenho novo, 857:2307): menu que sobe de baixo com o nome do exercício e um grupo de List Rows: Editar séries e reps, Mover para cima, Mover para baixo, Remover do treino.
+  - **List Row** ganhou **Tipo=Ação** e **Tipo=Ação destrutiva** (Default/Pressed): só o texto, sem seta; a destrutiva tem o texto em feedback/danger. No código: `<ListRow type="action" tone="danger" />`.
+  - Reordenar é pelo menu por enquanto; arrastar fica para depois. A dica mudou para "Toque em ⋯ para editar, mover ou remover um exercício."
+  - Remover tira na hora (o treino ainda é rascunho). "Mover para cima" fica desligado no primeiro exercício e "Mover para baixo" no último.
+
+## Adicionar exercícios (biblioteca), ExerciseRow para escolher e Empty State (10/12/2026)
+- A **S2 antiga** ("Exercícios", 535:619) mostrava os exercícios do treino com "Revisar e Publicar" — repetia o Montar Treino. Foi para a página **Archive**. As ligações que iam para ela agora vão para: Montar Treino → "Adicionar exercício" → **Adicionar exercícios**; S3 "Concluir" → Novo Exercício; Novo Exercício "Adicionar ao treino" e Detalhe do Treino "Editar treino" → Montar Treino. (A "Screen 1 · Criar Treino", antiga, ainda aponta para a S2 arquivada.)
+- **Adicionar exercícios** (desenho novo, 860:2479, no lugar da S2): busca + "SUA BIBLIOTECA" com a contagem + lista para escolher + Bottom Bar (Dois) "Adicionar N exercícios" / "Criar exercício". O estado vazio é a "Biblioteca (vazia)" (751:1998).
+- **ExerciseRow** ganhou a propriedade **Ação**: Menu (⋯, como antes) · Selecionar (círculo vazio, borda border/default 1.5) · Selecionado (círculo accent com check on-accent e borda accent no card) · No treino (badge Neutral/Border "No treino" no lugar do badge de vídeo; foto e textos a 40%; não dá para marcar). No código: `selection="unselected" | "selected" | "inWorkout"`.
+- Busca: o campo feito à mão (39px na S2, 50px na Biblioteca vazia) virou **Text Input Medium** com ícone de busca, sem rótulo, nas duas telas.
+- **Empty State** (`src/components/EmptyState`, só no código; no Figma é o bloco da Biblioteca vazia): círculo 76 accent/subtle com ícone 34, título Heading/sm, texto Body/sm, centralizados. O ícone desenhado solto virou o dumbbell do Icon Set e o espaço 14 virou **12**.
+- No código, o botão de confirmar fica desligado com o texto "Selecione exercícios" quando nada está marcado (o texto explica o porquê). A busca ignora acento e maiúscula. Sem resultado: Hint Banner "Nenhum exercício com …".
+- O treino em montagem fica num rascunho compartilhado (`src/state/workoutDraft.ts`): Novo Treino cria, Montar Treino e Adicionar exercícios leem e mudam. Até o Supabase, só em memória.
+
+## Detalhe do Treino, AssignedStudentsCard e ExerciseRow só leitura (14/12/2026)
+- A tela é **só de leitura**: os exercícios mudam no Montar Treino ("Editar treino"). Por isso as linhas usam a nova **Ação=Nenhuma** da ExerciseRow (sem ⋯). No código: ExerciseRow sem `onMenuPress` nem `selection`.
+- **ExerciseRow agora abraça a altura do conteúdo** no Figma: 80 com ⋯ ou check (Menu, Selecionar, Selecionado), **76** sem (Nenhuma, No treino). Antes todas eram fixas em 80, e "No treino" ficava 4px mais alta que no código.
+- **AssignedStudentsCard** (`src/components/AssignedStudentsCard`, Figma 863:2473): card de alunos do treino. Era feito à mão (raio 14, padding 12/14, "›" digitado). Agora segue o padrão dos cards: surface-2, borda border/subtle, raio 12, padding 12, 12 entre as partes.
+  - Até 3 **Avatar Medium** (32), um 8px por cima do outro, com anel canvas de 2px por fora e círculo surface-3 (no card surface-2 o círculo surface-2 sumiria). No código: `<Avatar stacked />`.
+  - Título Title/md, detalhe Body/sm (2 entre eles), seta chevron-right 20 em text/secondary.
+  - Sem alunos (só no código): círculo surface-3 com o ícone users no lugar dos avatares.
+- **Nível do treino → Badge Small Fill Accent** com o nome do nível ("Intermediário"). Era uma pílula feita à mão com "Nível 2".
+- "EXERCÍCIOS" estava sem estilo → **Label/sm**, com a contagem à direita, como no Montar Treino. A lista tinha 4 exercícios para "6 exercícios": ganhou os 2 que faltavam.
+- Espaço entre os blocos: 18 → **16**. O rodapé feito à mão virou **Bottom Bar (Dois)**: "Enviar treino" (Primary) e "Editar treino" (Secondary), com as ligações do protótipo mantidas.
+- Exercícios ganharam o **descanso** ("4 séries · 10 reps · 60s desc."): `restSeconds` em `WorkoutExercise` e `formatExerciseDetail()` em `src/data/sampleTrainer.ts`, usado também no Montar Treino e no Adicionar exercícios.
+
+## Novo Exercício, VideoUploadArea e ícones video/image (14/12/2026)
+- **Séries, reps e descanso → Stepper** (− / +), cada um com rótulo Label/sm. Eram três Text Input Small lado a lado, menores que o campo do nome. Sem teclado e sem valor inválido: séries 1–10, reps 1–50, descanso 0–300 de 15 em 15 ("Sem descanso" no 0).
+- **Grupo muscular → SlotChips** iguais aos do Novo Treino (Peito, Costas, Ombros, Braços, Pernas, Core), escolha única e opcional; tocar de novo desmarca. Era um Text Input livre.
+- **VideoUploadArea** (`src/components/VideoUploadArea`, Figma 868:2475): área tracejada que abre o menu do vídeo. surface-2, borda tracejada border/default 1.5, raio 12, padding 24/16, ícone video 28 accent, título Title/md + detalhe Body/sm centralizados. Era um quadro feito à mão (raio 14, ícone desenhado solto) com dois botões lado a lado embaixo — a regra do Button não permite botões lado a lado.
+  - No código o tracejado segue o padrão da plataforma (o React Native não deixa escolher o tamanho do traço; no Figma é 6/4). Pressionado (só no código): surface-3 com tracejado accent.
+- **Menu do vídeo** (desenho novo, 868:2568): menu que sobe de baixo com duas SheetOption — "Gravar vídeo" (ícone video) e "Escolher da galeria" (ícone image). No protótipo levam à S3 Upload de Vídeo. No código abrem `/em-breve` por enquanto.
+- **Ícones novos no Icon Set:** `video` (867:2478) e `image` (867:2483), do Feather. Também entraram como opção de ícone da SheetOption. SVGs em `design/icons/`; `icons.generated.ts` já foi regerado (`node scripts/generate-icons.mjs`, 29 ícones).
+- **Rodapé → Bottom Bar (Dois):** "Adicionar ao treino" (Primary) e **"Salvar só na biblioteca"** (Ghost), no lugar de "Salvar rascunho", que não dizia o que acontecia. O rodapé feito à mão tinha padding 12/16/10/16 e 10 entre botões.
+- "VÍDEO DO EXERCÍCIO" estava sem estilo → **Label/sm**. Espaço entre os campos: 18 → **20**, igual ao Novo Treino (formulários usam 20; telas de lista e detalhe, 16).
+
+## S5 Alunos, StudentCard e Progress Bar em card (14/12/2026)
+- **StudentCard** (`src/components/StudentCard`, Figma 872:2560): card de aluno. Eram cards feitos à mão (fundo surface-1, textos sem estilo, avatar lime de 44px, barra desenhada solta e frames de 100px de altura que abriam o vão grande da lista).
+  - Status=**Ativo**: Avatar Large (40), nome Title/md, treino atual Body/sm, Badge Success/Fill "Ativo", seta 20; embaixo a **Progress Bar** "Esta semana" com a % das sessões da semana.
+  - Status=**Pendente**: "Convite enviado", Badge Warning/Fill "Pendente", sem barra.
+  - Padrão dos cards: surface-2, borda border/subtle, raio 12, padding 12, 12 entre as partes. O badge fica centralizado na linha do avatar.
+- **Progress Bar em card surface-2:** a trilha vazia usa **surface-3** (em surface-2 ela sumia). No código: `<ProgressBar onCard />`.
+- **Progress Bar no Figma:** o preenchimento da Contínua agora acompanha a largura (constraint Scale) e fica sempre em 60%. O Figma não deixa mudar o tamanho de uma camada dentro de instância, então a % por instância só existe no código. Instâncias da barra em outras telas podem ter mudado poucos pixels.
+- **Avatares** da S5: o círculo lime feito à mão virou o **Avatar** do DS (Large, iniciais em text/primary com borda sutil; mostra a foto quando houver).
+- **"Convidar aluno"** saiu do fim da lista e foi para o **topo**, como o "Criar novo" da S4: Button Large Primary com ícone +.
+- Busca feita à mão → **Text Input Medium** com ícone de busca, sem rótulo. "SEUS ALUNOS" + "34 no total" (sem estilo) → **Label/sm** com a contagem à direita, 12 até a lista. Margem 20 → **16**; espaço entre os blocos 14 → **16**.
+- Nos dados de exemplo, "Diego Rocha" fazia "Mobilidade Matinal", que é rascunho sem alunos na S4. No Figma e no código ele passou para "Full Body A".
+
+## Enviar Treino, StudentCard para escolher e List Group (14/12/2026)
+- **Enviar Treino** virou o passo de "revisar e enviar": o "Continuar" do Montar Treino agora leva a ela (Figma e código).
+- **StudentCard ganhou "Ação"**: Nenhuma (como antes) · **Selecionar** · **Selecionado**, iguais à ExerciseRow do Adicionar exercícios: sem badge, seta e barra; círculo de check à direita (vazio com borda border/default 1.5 / accent com check on-accent) e borda accent no card quando selecionado. No código: `selection="unselected" | "selected"`. Substituiu a lista feita à mão com quadradinho de seleção.
+- Só **alunos ativos** aparecem para receber treino; pendentes (convite não aceito) ficam fora.
+- **Opções de entrega**: ficaram só "Notificar aluno agora" e "Disponível offline", como **List Rows com Toggle** num List Group. "Visível para o aluno" saiu (enviar um treino invisível contradiz o envio). As linhas feitas à mão tinham 100px de altura.
+- As opções de entrega ficam **antes** da lista de alunos: com muitos alunos a lista é longa e as opções sumiriam lá embaixo.
+- Card do topo → o mesmo do Montar Treino (SummaryCard): nome do treino em Heading/sm + "6 exercícios · ~45 min". Busca → Text Input Medium. "ENVIAR PARA" com a contagem de selecionados à direita. Rodapé → **Bottom Bar (Dois)**: "Enviar para N alunos" (desligado com "Selecione alunos") + "Agendar para depois" (Ghost).
+- Header "Enviar Treino" → **"Enviar treino"** (títulos em caixa normal, como os outros). Saiu a linha embaixo do Header (só as telas raiz têm). Margem 20 → 16, espaços 14 → 16.
+- **List Group no Figma** (Enviar Treino e menu do exercício): a borda não conta mais no layout, como no código (2 linhas = 97px).
+- **Detalhe do Treino**: o terceiro avatar do card de alunos era "CD" (Carla, que está pendente) e virou "DR" (Diego).
 
 ## Pendência conhecida
 - **42% dos textos das telas (318 de 751) não usam text style** e têm fonte/tamanho fixos — os mais comuns: DM Sans SemiBold 14 (92×), Barlow Condensed Bold 16 (53×), DM Sans SemiBold 10/15/12. Ao implementar, **mapeie para o style mais próximo e sinalize** em vez de criar tamanho novo no código; o ideal é criar/aplicar os styles que faltam no Figma.

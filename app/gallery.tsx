@@ -2,12 +2,16 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
+import { AssignedStudentsCard } from '@/components/AssignedStudentsCard';
 import { Avatar, type AvatarSize } from '@/components/Avatar';
 import { Badge, type BadgeColor, type BadgeVariant } from '@/components/Badge';
+import { BottomBar } from '@/components/BottomBar';
 import { BottomSheet } from '@/components/BottomSheet';
+import { FormSection } from '@/components/FormSection';
 import { Button, type ButtonSize, type ButtonVariant } from '@/components/Button';
 import { ConfirmationScreen } from '@/components/ConfirmationScreen';
 import { EditBadge } from '@/components/EditBadge';
+import { EmptyState } from '@/components/EmptyState';
 import { ExerciseCard } from '@/components/ExerciseCard';
 import { ExerciseRow } from '@/components/ExerciseRow';
 import { ProfilePhoto } from '@/components/ProfilePhoto';
@@ -27,7 +31,12 @@ import { RootHeader } from '@/components/RootHeader';
 import { SheetOption } from '@/components/SheetOption';
 import { SlotChip } from '@/components/SlotChip';
 import { StatCard } from '@/components/StatCard';
+import { StudentCard } from '@/components/StudentCard';
+import { SummaryCard } from '@/components/SummaryCard';
+import { TemplateCard } from '@/components/TemplateCard';
 import { TextInput, type TextInputSize } from '@/components/TextInput';
+import { VideoUploadArea } from '@/components/VideoUploadArea';
+import { startWorkoutDraft } from '@/state/workoutDraft';
 import { useTheme } from '@/theme';
 
 const VARIANTS: { value: ButtonVariant; title: string }[] = [
@@ -123,6 +132,8 @@ export default function GalleryScreen() {
   const [sets, setSets] = useState(1);
   const [paused, setPaused] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [template, setTemplate] = useState<string | null>('full-body-a');
+  const [templateError, setTemplateError] = useState(false);
   const [exercisesDone, setExercisesDone] = useState(5);
   const [hintVisible, setHintVisible] = useState(true);
   const [slot, setSlot] = useState('10:00');
@@ -161,6 +172,42 @@ export default function GalleryScreen() {
             {lastPressed ? `Último toque: ${lastPressed}` : 'Nenhum toque ainda.'}
           </Text>
           <Button label="Abrir tela Início (treinador)" variant="secondary" size="medium" onPress={() => router.push('/inicio')} />
+          <Button label="Abrir tela Novo Treino" variant="secondary" size="medium" onPress={() => router.push('/novo-treino')} />
+          <Button
+            label="Abrir tela Montar Treino"
+            variant="secondary"
+            size="medium"
+            onPress={() => {
+              startWorkoutDraft('Força Upper Body — Semana 1', 'full-body-a');
+              router.push({ pathname: '/montar-treino', params: { nome: 'Força Upper Body — Semana 1', modelo: 'full-body-a' } });
+            }}
+          />
+          <Button
+            label="Abrir tela Adicionar exercícios"
+            variant="secondary"
+            size="medium"
+            onPress={() => {
+              startWorkoutDraft('Força Upper Body — Semana 1', 'full-body-a');
+              router.push('/adicionar-exercicios');
+            }}
+          />
+          <Button
+            label="Abrir tela Detalhe do Treino"
+            variant="secondary"
+            size="medium"
+            onPress={() => router.push({ pathname: '/treino/[id]', params: { id: 'w1' } })}
+          />
+          <Button label="Abrir tela Novo Exercício" variant="secondary" size="medium" onPress={() => router.push('/novo-exercicio')} />
+          <Button label="Abrir tela Alunos (S5)" variant="secondary" size="medium" onPress={() => router.push('/alunos')} />
+          <Button
+            label="Abrir tela Enviar Treino"
+            variant="secondary"
+            size="medium"
+            onPress={() => {
+              startWorkoutDraft('Força Upper Body — Semana 1', 'full-body-a');
+              router.push('/enviar-treino');
+            }}
+          />
         </View>
 
         {/* Button */}
@@ -354,6 +401,13 @@ export default function GalleryScreen() {
             <ListRow type="chevron" label="Alterar senha" onPress={() => setLastPressed('List Row · Alterar senha')} />
             <ListRow type="chevron" label="Termos e privacidade" onPress={() => setLastPressed('List Row · Termos e privacidade')} />
           </ListGroup>
+          <Text style={caption}>AÇÃO · MENU ⋯ DO EXERCÍCIO</Text>
+          <ListGroup>
+            <ListRow type="action" label="Editar séries e reps" onPress={() => setLastPressed('List Row · Editar séries e reps')} />
+            <ListRow type="action" label="Mover para cima" disabled onPress={() => setLastPressed('List Row · Mover para cima')} />
+            <ListRow type="action" label="Mover para baixo" onPress={() => setLastPressed('List Row · Mover para baixo')} />
+            <ListRow type="action" tone="danger" label="Remover do treino" onPress={() => setLastPressed('List Row · Remover do treino')} />
+          </ListGroup>
         </View>
 
         {/* Stepper */}
@@ -541,6 +595,143 @@ export default function GalleryScreen() {
               }}
             />
           </BottomSheet>
+        </View>
+
+        {/* TemplateCard + FormSection */}
+        <View style={{ gap: spacing[16] }}>
+          <Text style={sectionTitle}>TemplateCard · FormSection</Text>
+          <FormSection
+            label="COMEÇAR DE UM MODELO"
+            role="radiogroup"
+            error={templateError ? 'Escolha um modelo ou Criar do zero.' : undefined}
+          >
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing[12] }}>
+              {[
+                { id: 'full-body-a', title: 'Full Body A', detail: '6 exercícios' },
+                { id: 'push-pull-legs', title: 'Push Pull Legs', detail: '5 exercícios' },
+                { id: 'hipertrofia', title: 'Hipertrofia', detail: '8 exercícios' },
+              ].map((t) => (
+                <TemplateCard
+                  key={t.id}
+                  title={t.title}
+                  detail={t.detail}
+                  selected={template === t.id}
+                  onPress={() => {
+                    setTemplate(t.id);
+                    setLastPressed(`TemplateCard · ${t.title}`);
+                  }}
+                />
+              ))}
+              <TemplateCard
+                kind="blank"
+                title="Criar do zero"
+                detail="Comece em branco"
+                selected={template === 'blank'}
+                onPress={() => {
+                  setTemplate('blank');
+                  setLastPressed('TemplateCard · Criar do zero');
+                }}
+              />
+            </ScrollView>
+          </FormSection>
+          <Button
+            label={templateError ? 'Esconder erro' : 'Mostrar erro da seção'}
+            variant="ghost"
+            size="small"
+            onPress={() => setTemplateError((value) => !value)}
+          />
+        </View>
+
+        {/* ExerciseRow · escolher na biblioteca + EmptyState */}
+        <View style={{ gap: spacing[16] }}>
+          <Text style={sectionTitle}>ExerciseRow · biblioteca</Text>
+          <Text style={caption}>SELECIONAR · SELECIONADO · NO TREINO</Text>
+          <View style={{ gap: spacing[12] }}>
+            <ExerciseRow title="Cadeira Extensora" detail="3 séries · 15 reps" selection="unselected" onPress={() => setLastPressed('ExerciseRow · Cadeira Extensora')} />
+            <ExerciseRow title="Leg Press" detail="4 séries · 12 reps" selection="selected" onPress={() => setLastPressed('ExerciseRow · Leg Press')} />
+            <ExerciseRow title="Mesa Flexora" detail="3 séries · 12 reps" hasVideo={false} selection="unselected" onPress={() => setLastPressed('ExerciseRow · Mesa Flexora')} />
+            <ExerciseRow title="Crucifixo" detail="3 séries · 12 reps" selection="inWorkout" />
+          </View>
+          <Text style={caption}>EMPTY STATE</Text>
+          <EmptyState
+            title="Sua biblioteca está vazia"
+            message="Grave seu primeiro exercício uma vez e reutilize em qualquer treino — os alunos assistem até offline."
+          />
+        </View>
+
+        {/* AssignedStudentsCard */}
+        <View style={{ gap: spacing[12] }}>
+          <Text style={sectionTitle}>AssignedStudentsCard</Text>
+          <AssignedStudentsCard
+            title="12 alunos atribuídos"
+            detail="Disponível offline"
+            students={['Ana Souza', 'Bruno Lima', 'Carla Dias']}
+            onPress={() => setLastPressed('AssignedStudentsCard · 12 alunos')}
+          />
+          <AssignedStudentsCard
+            title="1 aluno atribuído"
+            detail="Disponível offline"
+            students={['Marina Souza']}
+            onPress={() => setLastPressed('AssignedStudentsCard · 1 aluno')}
+          />
+          <AssignedStudentsCard
+            title="Nenhum aluno atribuído"
+            detail="Rascunho: envie o treino para liberar"
+            students={[]}
+            onPress={() => setLastPressed('AssignedStudentsCard · nenhum aluno')}
+          />
+        </View>
+
+        {/* VideoUploadArea */}
+        <View style={{ gap: spacing[12] }}>
+          <Text style={sectionTitle}>VideoUploadArea</Text>
+          <VideoUploadArea onPress={() => setLastPressed('VideoUploadArea')} />
+        </View>
+
+        {/* StudentCard */}
+        <View style={{ gap: spacing[12] }}>
+          <Text style={sectionTitle}>StudentCard</Text>
+          <StudentCard
+            name="Ana Souza"
+            detail="Força Upper Body — Semana 1"
+            weekProgress={0.8}
+            onPress={() => setLastPressed('StudentCard · Ana Souza')}
+          />
+          <StudentCard
+            name="Carla Dias"
+            detail="Convite enviado"
+            status="pending"
+            onPress={() => setLastPressed('StudentCard · Carla Dias')}
+          />
+          <StudentCard name="Marina Souza" detail="Full Body A" weekProgress={1} photo={SAMPLE_PHOTO} />
+          <Text style={groupTitle}>Para escolher (Enviar Treino)</Text>
+          <StudentCard name="Ana Souza" detail="Força Upper Body — Semana 1" selection="selected" onPress={() => setLastPressed('StudentCard · selecionado')} />
+          <StudentCard name="Diego Rocha" detail="Full Body A" selection="unselected" onPress={() => setLastPressed('StudentCard · selecionar')} />
+        </View>
+
+        {/* SummaryCard */}
+        <View style={{ gap: spacing[16] }}>
+          <Text style={sectionTitle}>SummaryCard</Text>
+          <SummaryCard title="Força Upper Body — Semana 1" detail="Modelo Full Body A · 6 exercícios" />
+          <SummaryCard title="Mobilidade Matinal" detail="Treino em branco · 0 exercícios" />
+        </View>
+
+        {/* Bottom Bar */}
+        <View style={{ gap: spacing[16] }}>
+          <Text style={sectionTitle}>Bottom Bar</Text>
+          <Text style={caption}>BOTÕES = UM</Text>
+          <View style={{ marginHorizontal: -spacing[16] }}>
+            <BottomBar>
+              <Button label="Continuar" fullWidth onPress={() => setLastPressed('Bottom Bar · Continuar')} />
+            </BottomBar>
+          </View>
+          <Text style={caption}>BOTÕES = DOIS</Text>
+          <View style={{ marginHorizontal: -spacing[16] }}>
+            <BottomBar>
+              <Button label="Revisar e Publicar" fullWidth onPress={() => setLastPressed('Bottom Bar · Revisar e Publicar')} />
+              <Button label="Salvar rascunho" variant="ghost" fullWidth onPress={() => setLastPressed('Bottom Bar · Salvar rascunho')} />
+            </BottomBar>
+          </View>
         </View>
 
         {/* ExerciseRow */}

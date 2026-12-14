@@ -5,9 +5,10 @@ import { ToggleSwitchTrack } from '@/components/ToggleSwitch';
 import { useTheme } from '@/theme';
 
 // Figma: BioFlow › List Row (component set 470:35).
-// Figma "Tipo" → type: toggle / chevron / value. The whole row is the control:
-// toggle rows switch on tap (the switch shows the press), chevron and value rows
-// get the Figma "State=Pressed" background (surface-3). Goes inside a ListGroup.
+// Figma "Tipo" → type: toggle / chevron / value / action ("Ação"; "Ação destrutiva" = tone danger).
+// The whole row is the control: toggle rows switch on tap (the switch shows the press), the others
+// get the Figma "State=Pressed" background (surface-3). Action rows are menu items: text only.
+// Goes inside a ListGroup.
 
 type ListRowBase = {
   label: string;
@@ -22,6 +23,12 @@ export type ListRowProps = ListRowBase &
     | { type: 'toggle'; value: boolean; onValueChange: (value: boolean) => void }
     | { type: 'chevron'; onPress: () => void }
     | { type: 'value'; value: string; onPress: () => void }
+    | {
+        type: 'action';
+        onPress: () => void;
+        /** 'danger' = Figma "Ação destrutiva" (feedback/danger text), e.g. Remover. */
+        tone?: 'default' | 'danger';
+      }
   );
 
 // Geometry from Figma without a token.
@@ -31,6 +38,7 @@ const INSET_RING_WIDTH = 2;
 
 export function ListRow(props: ListRowProps) {
   const { label, disabled = false, testID, style } = props;
+  const danger = props.type === 'action' && props.tone === 'danger';
   const { colors, spacing, radius, typography } = useTheme();
   const { focused, onFocus, onBlur } = useKeyboardFocus();
 
@@ -74,10 +82,13 @@ export function ListRow(props: ListRowProps) {
             },
           ]}
         >
-          <Text numberOfLines={1} style={[typography.body.md, styles.label, { color: colors.text.primary }]}>
+          <Text
+            numberOfLines={1}
+            style={[typography.body.md, styles.label, { color: danger ? colors.feedback.danger : colors.text.primary }]}
+          >
             {label}
           </Text>
-          {props.type === 'toggle' ? (
+          {props.type === 'action' ? null : props.type === 'toggle' ? (
             <ToggleSwitchTrack value={props.value} pressed={pressed} disabled={false} />
           ) : (
             <View style={[styles.trailing, { gap: spacing[4] }]}>

@@ -78,6 +78,8 @@ export function TextInput({
   const [focused, setFocused] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const s = getSize(tokens, size);
+  // Multiline (e.g. "Observações"): two lines tall like Figma, text starts at the top.
+  const multiline = inputProps.multiline === true;
 
   const borderColor = disabled
     ? colors.border.subtle
@@ -100,7 +102,7 @@ export function TextInput({
   return (
     <View style={[styles.field, { gap: spacing[8] }, style]}>
       {label ? (
-        <View style={[styles.labelRow, { minHeight: spacing[20], gap: spacing[4] }]}>
+        <View style={[styles.labelRow, { gap: spacing[4] }]}>
           <Text style={[typography.label.sm, { color: labelColor }]}>{label}</Text>
           {optional ? <Text style={[typography.label.sm, { color: optionalColor }]}>(opcional)</Text> : null}
           {required ? <Text style={[typography.label.sm, { color: colors.feedback.danger }]}>*</Text> : null}
@@ -115,6 +117,7 @@ export function TextInput({
             padding: s.padding - INPUT_BORDER_WIDTH,
             borderRadius: radius[6],
             borderColor,
+            alignItems: multiline ? 'flex-start' : 'center',
             backgroundColor: disabled ? colors.background.surface2 : colors.background.surface1,
           },
         ]}
@@ -144,6 +147,7 @@ export function TextInput({
           style={[
             styles.text,
             { fontFamily: s.text.fontFamily, fontSize: s.text.fontSize, minHeight: ICON_SIZE, color: textColor },
+            multiline && { lineHeight: s.text.lineHeight, minHeight: s.text.lineHeight * 2, textAlignVertical: 'top' },
           ]}
         />
         {secureTextEntry ? (
@@ -171,6 +175,7 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
     alignItems: 'flex-start',
   },
+  // Hugs the label (13). Figma's 20px row only applies when the ⓘ icon is shown, which code does not have yet.
   labelRow: {
     flexDirection: 'row',
     alignItems: 'center',

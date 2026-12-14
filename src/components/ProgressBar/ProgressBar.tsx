@@ -12,6 +12,11 @@ type ProgressBarBase = {
   label: string;
   /** Overrides the value text on the right. Default: "60%" or "5/8". */
   valueLabel?: string;
+  /**
+   * Inside a surface-2 card (StudentCard): the empty track uses surface-3 so it stays visible.
+   * Figma: the track override on the Progress Bar of StudentCard (872:2560).
+   */
+  onCard?: boolean;
   testID?: string;
   /** Outer positioning only. The bar fills the width of its parent. */
   style?: StyleProp<ViewStyle>;
@@ -42,8 +47,9 @@ const FILL_DURATION = 200;
 const clamp = (n: number, min: number, max: number) => Math.min(Math.max(n, min), max);
 
 export function ProgressBar(props: ProgressBarProps) {
-  const { label, valueLabel, testID, style } = props;
+  const { label, valueLabel, onCard = false, testID, style } = props;
   const { colors, spacing, radius, typography } = useTheme();
+  const trackColor = onCard ? colors.background.surface3 : colors.background.surface2;
 
   const segmented = props.variant === 'segmented';
   const total = segmented ? Math.max(1, Math.round(props.total)) : 100;
@@ -80,20 +86,20 @@ export function ProgressBar(props: ProgressBarProps) {
                 styles.segment,
                 {
                   borderRadius: radius.full,
-                  backgroundColor: i < now ? colors.accent.default : colors.background.surface2,
+                  backgroundColor: i < now ? colors.accent.default : trackColor,
                 },
               ]}
             />
           ))}
         </View>
       ) : (
-        <ContinuousTrack fraction={now / 100} />
+        <ContinuousTrack fraction={now / 100} trackColor={trackColor} />
       )}
     </View>
   );
 }
 
-function ContinuousTrack({ fraction }: { fraction: number }) {
+function ContinuousTrack({ fraction, trackColor }: { fraction: number; trackColor: string }) {
   const { colors, radius } = useTheme();
   const progress = useRef(new Animated.Value(fraction)).current;
 
@@ -106,7 +112,7 @@ function ContinuousTrack({ fraction }: { fraction: number }) {
   }, [fraction, progress]);
 
   return (
-    <View style={[styles.track, { borderRadius: radius.full, backgroundColor: colors.background.surface2 }]}>
+    <View style={[styles.track, { borderRadius: radius.full, backgroundColor: trackColor }]}>
       <Animated.View
         style={[
           styles.fill,

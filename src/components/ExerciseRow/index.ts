@@ -1,2 +1,2 @@
 export { ExerciseRow } from './ExerciseRow';
-export type { ExerciseRowProps } from './ExerciseRow';
+export type { ExerciseRowProps, ExerciseRowSelection } from './ExerciseRow';

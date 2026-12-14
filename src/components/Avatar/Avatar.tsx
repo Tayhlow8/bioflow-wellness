@@ -16,6 +16,12 @@ export type AvatarProps = {
   photo?: ImageProps['source'];
   /** Figma "Size". */
   size?: AvatarSize;
+  /**
+   * Inside an overlapping avatar stack (AssignedStudentsCard, on a surface-2 card): the initials circle
+   * uses surface-3 and a 2px canvas ring outside it separates it from the avatar behind, in place of
+   * the 1px border/subtle. Figma: the override on the Avatar instances of AssignedStudentsCard (863:2473).
+   */
+  stacked?: boolean;
   /** Outer positioning only. */
   style?: StyleProp<ViewStyle>;
 };
@@ -43,12 +49,17 @@ export function getInitials(name: string): string {
   return (first + last).toUpperCase();
 }
 
-export function Avatar({ name, photo, size = 'xsmall', style }: AvatarProps) {
+// Ring of a stacked avatar, drawn outside the circle (Figma stroke Outside 2).
+const STACK_RING_WIDTH = 2;
+
+export function Avatar({ name, photo, size = 'xsmall', stacked = false, style }: AvatarProps) {
   const tokens = useTheme();
   const { colors, radius } = tokens;
   const { box, text } = getSize(tokens, size);
 
-  return (
+  const initialsBackground = stacked ? colors.background.surface3 : colors.background.surface2;
+
+  const circle = (
     <View
       accessible
       accessibilityRole="image"
@@ -59,11 +70,11 @@ export function Avatar({ name, photo, size = 'xsmall', style }: AvatarProps) {
           width: box,
           height: box,
           borderRadius: radius.full,
-          backgroundColor: photo ? colors.background.surface1 : colors.background.surface2,
+          backgroundColor: photo ? colors.background.surface1 : initialsBackground,
           // Clip the photo to the circle; initials may touch the edge (XSmall), as in Figma.
           overflow: photo ? 'hidden' : 'visible',
         },
-        style,
+        stacked ? null : style,
       ]}
     >
       {photo ? (
@@ -75,7 +86,25 @@ export function Avatar({ name, photo, size = 'xsmall', style }: AvatarProps) {
         </Text>
       )}
       {/* 1px border/subtle drawn on top, like the Figma stroke over the photo. */}
-      <View style={[styles.fill, styles.ring, { borderRadius: radius.full, borderColor: colors.border.subtle }]} />
+      {stacked ? null : (
+        <View style={[styles.fill, styles.ring, { borderRadius: radius.full, borderColor: colors.border.subtle }]} />
+      )}
+    </View>
+  );
+
+  if (!stacked) return circle;
+
+  // The ring sits outside the circle without taking layout space (like a Figma Outside stroke),
+  // so it can cover the edge of the avatar drawn before it.
+  return (
+    <View style={[{ width: box, height: box }, style]}>
+      {circle}
+      <View
+        style={[
+          styles.stackRing,
+          { borderRadius: radius.full, borderColor: colors.background.canvas, borderWidth: STACK_RING_WIDTH },
+        ]}
+      />
     </View>
   );
 }
@@ -94,6 +123,14 @@ const styles = StyleSheet.create({
   },
   ring: {
     borderWidth: BORDER_WIDTH,
+    pointerEvents: 'none',
+  },
+  stackRing: {
+    position: 'absolute',
+    top: -STACK_RING_WIDTH,
+    right: -STACK_RING_WIDTH,
+    bottom: -STACK_RING_WIDTH,
+    left: -STACK_RING_WIDTH,
     pointerEvents: 'none',
   },
 });

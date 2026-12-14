@@ -5,7 +5,8 @@ import { SheetOption } from '@/components/SheetOption';
 import type { IconName } from '@/components/Icon';
 
 // Figma: "Criar novo (sheet)" (713:1607). Opened by "Criar novo" on the trainer home (S4).
-// Destinations not built in code yet open the "em breve" placeholder.
+// "Nova prescrição de treino" opens Novo Treino (setup); the others are not built yet and open
+// the "em breve" placeholder.
 
 type CreateNewSheetProps = {
   visible: boolean;
@@ -16,6 +17,8 @@ type Option = {
   icon: IconName;
   title: string;
   subtitle: string;
+  /** Screen to open. Without it, the placeholder opens with `destination` as its title. */
+  route?: '/novo-treino';
   /** Name shown on the placeholder screen until the destination exists. */
   destination: string;
   testID: string;
@@ -26,6 +29,7 @@ const OPTIONS: Option[] = [
     icon: 'dumbbell',
     title: 'Nova prescrição de treino',
     subtitle: 'Monte e envie um treino para seus alunos',
+    route: '/novo-treino',
     destination: 'Novo treino',
     testID: 'create-new-workout',
   },
@@ -47,18 +51,21 @@ const OPTIONS: Option[] = [
 
 export function CreateNewSheet({ visible, onClose }: CreateNewSheetProps) {
   // The choice is opened only after the sheet finished closing, so both never animate at once.
-  const pendingDestination = useRef<string | null>(null);
+  const pending = useRef<Option | null>(null);
 
-  const choose = (destination: string) => {
-    pendingDestination.current = destination;
+  const choose = (option: Option) => {
+    pending.current = option;
     onClose();
   };
 
   const openPending = () => {
-    const destination = pendingDestination.current;
-    pendingDestination.current = null;
-    if (destination) {
-      router.push({ pathname: '/em-breve', params: { titulo: destination } });
+    const option = pending.current;
+    pending.current = null;
+    if (!option) return;
+    if (option.route) {
+      router.push(option.route);
+    } else {
+      router.push({ pathname: '/em-breve', params: { titulo: option.destination } });
     }
   };
 
@@ -76,7 +83,7 @@ export function CreateNewSheet({ visible, onClose }: CreateNewSheetProps) {
           icon={option.icon}
           title={option.title}
           subtitle={option.subtitle}
-          onPress={() => choose(option.destination)}
+          onPress={() => choose(option)}
           testID={option.testID}
         />
       ))}
