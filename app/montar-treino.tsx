@@ -10,11 +10,13 @@ import { Header } from '@/components/Header';
 import { HintBanner } from '@/components/HintBanner';
 import { SummaryCard } from '@/components/SummaryCard';
 import { SAMPLE_TEMPLATES, formatExerciseDetail } from '@/data/sampleTrainer';
+import { EditExerciseSheet, type ExerciseValues } from '@/screens/EditExerciseSheet';
 import { ExerciseMenuSheet, type ExerciseMenuAction } from '@/screens/ExerciseMenuSheet';
-import { ensureWorkoutDraft, setDraftExercises, useWorkoutDraft } from '@/state/workoutDraft';
+import { ensureWorkoutDraft, setDraftExercises, updateDraftExercise, useWorkoutDraft } from '@/state/workoutDraft';
 import { useTheme } from '@/theme';
 
-// Figma: "Treinador · Montar Treino (modelo)" (758:2036) + its ⋯ menu (857:2307).
+// Figma: "Treinador · Montar Treino (modelo)" (758:2036) + its ⋯ menu (857:2307); "Editar séries e reps"
+// opens EditExerciseSheet (879:2832), which changes the exercise only in this workout.
 // Opened by "Continuar" in Novo Treino, which starts the workout draft (src/state/workoutDraft.ts).
 // Opened directly (URL, gallery), the draft is created from the `nome` / `modelo` params.
 // "Adicionar exercício" opens the library; what is chosen there comes back through the draft.
@@ -25,10 +27,6 @@ const EMPTY_ERROR = 'Adicione pelo menos um exercício.';
 
 function countLabel(count: number) {
   return `${count} ${count === 1 ? 'exercício' : 'exercícios'}`;
-}
-
-function openComingSoon(title: string) {
-  router.push({ pathname: '/em-breve', params: { titulo: title } });
 }
 
 export default function BuildWorkoutScreen() {
@@ -46,6 +44,7 @@ export default function BuildWorkoutScreen() {
   const [menuOpen, setMenuOpen] = useState(false);
   // Kept after closing so the sheet keeps its title while it slides away.
   const [menuIndex, setMenuIndex] = useState(0);
+  const [editOpen, setEditOpen] = useState(false);
   const [tipVisible, setTipVisible] = useState(true);
   const [submitted, setSubmitted] = useState(false);
 
@@ -79,7 +78,7 @@ export default function BuildWorkoutScreen() {
     if (!item) return;
     switch (action) {
       case 'edit':
-        openComingSoon('Editar exercício');
+        setEditOpen(true);
         break;
       case 'moveUp':
         move(menuIndex, menuIndex - 1);
@@ -92,6 +91,15 @@ export default function BuildWorkoutScreen() {
         AccessibilityInfo.announceForAccessibility(`${item.title} removido do treino.`);
         break;
     }
+  };
+
+  const saveEdit = (values: ExerciseValues) => {
+    const item = exercises[menuIndex];
+    if (!item) return;
+    updateDraftExercise(item.id, values);
+    AccessibilityInfo.announceForAccessibility(
+      `${item.title}: ${formatExerciseDetail({ ...item, ...values })}.`,
+    );
   };
 
   const handleContinue = () => {
@@ -163,6 +171,12 @@ export default function BuildWorkoutScreen() {
         isLast={menuIndex === count - 1}
         onClose={() => setMenuOpen(false)}
         onAction={handleMenuAction}
+      />
+      <EditExerciseSheet
+        visible={editOpen}
+        exercise={menuExercise}
+        onClose={() => setEditOpen(false)}
+        onSave={saveEdit}
       />
     </SafeAreaView>
   );

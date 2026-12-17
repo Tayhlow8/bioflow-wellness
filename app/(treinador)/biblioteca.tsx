@@ -19,7 +19,8 @@ import { useTheme } from '@/theme';
 // Figma: "Treinador · Biblioteca" (877:2791) and its menu (877:3174). Trainer tab "Biblioteca":
 // the exercises the trainer recorded (workouts live in Início). "Novo exercício" on top, search,
 // filter Todos / Com vídeo / Sem vídeo, and the ⋯ menu of each exercise (edit, record video, remove).
-// The library is src/state/exerciseLibrary.ts. Editing and recording are not built yet (/em-breve).
+// The library is src/state/exerciseLibrary.ts. "Editar exercício" opens /editar-exercicio/<id>;
+// recording is not built yet (/em-breve).
 
 type Filter = 'all' | 'video' | 'noVideo';
 
@@ -65,7 +66,7 @@ export default function TrainerLibraryScreen() {
 
   const runAction = (action: LibraryExerciseAction) => {
     if (!menuFor) return;
-    if (action === 'edit') openComingSoon('Editar exercício');
+    if (action === 'edit') router.push({ pathname: '/editar-exercicio/[id]', params: { id: menuFor.id } });
     else if (action === 'video') openComingSoon(menuFor.hasVideo ? 'Regravar vídeo' : 'Gravar vídeo');
     else {
       removeLibraryExercise(menuFor.id);

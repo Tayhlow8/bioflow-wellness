@@ -255,5 +255,21 @@ const { colors, spacing, radius, typography } = useTheme();
 - **Novo Exercício aberto pela Biblioteca**: não há treino em montagem, então o rodapé tem um botão só, "Salvar na biblioteca" (Bottom Bar Um). No Figma o Novo Exercício só tem o rodapé com dois botões.
 - Protótipo: as abas Início ↔ Biblioteca ↔ Alunos agora navegam entre as três telas; "Novo exercício" → Novo Exercício; ⋯ do primeiro exercício → menu; "Ver treino" → Detalhe do Treino.
 
+## Editar séries e reps (17/12/2026)
+- **Desenho novo: "Treinador · Montar Treino · editar séries e reps"** (879:2832), aberto pelo "Editar séries e reps" do menu ⋯ do Montar Treino (protótipo ligado; "Salvar" volta ao Montar Treino).
+- **Menu que sobe de baixo** com o nome do exercício (Heading/sm), três blocos "SÉRIES / REPS / DESCANSO" (Label/sm + Stepper, 12 entre rótulo e Stepper, 16 entre blocos) e o Button Primary Large "Salvar" na largura toda.
+- Mesmos limites do Novo Exercício: séries 1–10, reps 1–50, descanso 0–300 de 15 em 15 ("Sem descanso" no 0). Os limites e formatos agora moram em `src/data/workoutOptions.ts` (`EXERCISE_LIMITS`, `formatSets`, `formatReps`, `formatRest`) e servem às duas telas.
+- A mudança vale **só neste treino**: a biblioteca continua com o padrão do exercício. Exercício sem descanso definido (modelos de exemplo) abre com 60s.
+- Sem campo de observação por enquanto.
+
+## Editar exercício e VideoUploadArea "Com vídeo" (17/12/2026)
+- **Tela nova: "Treinador · Editar Exercício"** (881:2890), aberta pelo "Editar exercício" do menu ⋯ da Biblioteca (protótipo ligado; "Salvar alterações" volta à Biblioteca). É o Novo Exercício preenchido: nome (Text Input no estado Filled), Steppers, grupo muscular marcado e a área do vídeo.
+- **VideoUploadArea virou um set com "Estado"** (881:2889): **Vazio** (como antes: tracejado border/default 1.5, ícone video, "Adicionar vídeo") · **Com vídeo** (borda contínua border/subtle 1, ícone check, "Vídeo gravado" · "Toque para regravar ou trocar."). No código: `<VideoUploadArea hasVideo />`. O toque abre o mesmo menu do vídeo.
+- **Rodapé com um botão só: "Salvar alterações"** (Bottom Bar Um). Remover continua no ⋯ da Biblioteca.
+- Editar muda **só a biblioteca**: os treinos já montados ou enviados continuam com os valores deles (mesma regra do Remover).
+- O nome pode continuar o mesmo; não pode repetir o de outro exercício da biblioteca.
+- No código, Novo e Editar usam o mesmo formulário: `src/screens/ExerciseFormScreen.tsx` (rotas `app/novo-exercicio.tsx` e `app/editar-exercicio/[id].tsx`).
+- Os 14 exercícios de exemplo ganharam grupo muscular (Abdominal Supra = Core, Crucifixo = Peito…), para a edição abrir com o chip marcado.
+
 ## Pendência conhecida
 - **42% dos textos das telas (318 de 751) não usam text style** e têm fonte/tamanho fixos — os mais comuns: DM Sans SemiBold 14 (92×), Barlow Condensed Bold 16 (53×), DM Sans SemiBold 10/15/12. Ao implementar, **mapeie para o style mais próximo e sinalize** em vez de criar tamanho novo no código; o ideal é criar/aplicar os styles que faltam no Figma.

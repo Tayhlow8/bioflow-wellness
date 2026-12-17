@@ -13,6 +13,7 @@ app/
   montar-treino.tsx      /montar-treino?nome=…&modelo=… — Montar Treino (sem modelo = Criar do zero)
   adicionar-exercicios.tsx  /adicionar-exercicios — escolher exercícios da biblioteca
   novo-exercicio.tsx     /novo-exercicio?nome=… — criar exercício na biblioteca
+  editar-exercicio/[id].tsx  /editar-exercicio/<id> — editar exercício da biblioteca
   enviar-treino.tsx      /enviar-treino — escolher alunos e enviar o treino do rascunho
   treino-enviado.tsx     /treino-enviado?id=…&alunos=… — confirmação (Treino enviado!)
   treino/[id].tsx        /treino/w1 — Detalhe do Treino
@@ -54,8 +55,9 @@ app/
 - Figma: "Treinador · Montar Treino (modelo)" (758:2036) e o menu "Treinador · Montar Treino · menu do exercício" (857:2307).
 - Recebe `nome` e `modelo` do Novo Treino. Com modelo, começa com os exercícios dele (`SAMPLE_TEMPLATE_EXERCISES`); sem modelo (Criar do zero), começa vazio com um aviso.
 - Componentes: Header (voltar), SummaryCard (nome + "Modelo X · N exercícios"), FormSection com a contagem, ExerciseRow, Button Secondary "Adicionar exercício" (ícone +), HintBanner (dica que dá para fechar), BottomBar com "Continuar", BottomSheet com ListGroup de ListRow de ação (`src/screens/ExerciseMenuSheet.tsx`).
-- ⋯ de cada exercício: Editar séries e reps (abre `/em-breve`), Mover para cima / para baixo (desligados no primeiro / último), Remover do treino (tira na hora). A ação acontece depois que o menu fecha; o leitor de tela anuncia mover e remover.
+- ⋯ de cada exercício: Editar séries e reps (abre o menu de edição, ver abaixo), Mover para cima / para baixo (desligados no primeiro / último), Remover do treino (tira na hora). A ação acontece depois que o menu fecha; o leitor de tela anuncia mover e remover.
 - "Adicionar exercício" abre `/adicionar-exercicios`. "Continuar" exige pelo menos um exercício e abre o Enviar Treino.
+- ⋯ → "Editar séries e reps" abre o menu de edição (`src/screens/EditExerciseSheet.tsx`, Figma 879:2832): Steppers de séries, reps e descanso + "Salvar". Muda só este treino (`updateDraftExercise`); fechar sem salvar não muda nada.
 - Os exercícios ficam no rascunho do treino (`src/state/workoutDraft.ts`), criado pelo Novo Treino. Aberto direto (URL, gallery), o Montar Treino cria o rascunho com `nome` e `modelo`.
 - Também abre pelo "Editar treino" do Detalhe do Treino, com aquele treino no rascunho. Aí o card do topo mostra só a contagem ("6 exercícios").
 
@@ -103,8 +105,14 @@ app/
 ## Biblioteca (/biblioteca) — 17/12/2026
 - Figma: "Treinador · Biblioteca" (877:2791) e "Treinador · Biblioteca · menu do exercício" (877:3174). Aba Biblioteca do treinador: só os exercícios gravados.
 - Componentes: RootHeader, Button (Large, plus, "Novo exercício"), TextInput (busca), SlotChip ×3 (Todos / Com vídeo / Sem vídeo), FormSection "SUA BIBLIOTECA" com a contagem, ExerciseRow com ⋯, HintBanner (filtro ou busca sem resultado), EmptyState (biblioteca vazia), BottomSheet com ListRow Ação (`src/screens/LibraryExerciseMenuSheet.tsx`).
-- Menu ⋯: "Editar exercício" e "Gravar vídeo" / "Regravar vídeo" abrem `/em-breve`; "Remover da biblioteca" tira o exercício de `src/state/exerciseLibrary.ts` (os treinos que já usam ficam iguais).
+- Menu ⋯: "Editar exercício" abre `/editar-exercicio/<id>`; "Gravar vídeo" / "Regravar vídeo" abre `/em-breve`; "Remover da biblioteca" tira o exercício de `src/state/exerciseLibrary.ts` (os treinos que já usam ficam iguais).
 - "Novo exercício" abre `/novo-exercicio?origem=biblioteca`: só o botão "Salvar na biblioteca", que salva e volta para a aba.
+
+## Editar exercício (/editar-exercicio/[id]) — 17/12/2026
+- Figma: "Treinador · Editar Exercício" (881:2890). Aberto pelo ⋯ da Biblioteca.
+- Mesmo formulário do Novo Exercício (`src/screens/ExerciseFormScreen.tsx`), preenchido com o exercício: nome, Steppers, grupo muscular e a área do vídeo no estado "Com vídeo" quando ele já tem vídeo.
+- Rodapé: só "Salvar alterações". Salva com `updateLibraryExercise` (a lista fica em ordem alfabética) e volta para a Biblioteca. Muda só a biblioteca.
+- O nome não pode repetir o de outro exercício; o próprio nome pode ficar. Id que não existe: Empty State "Exercício não encontrado".
 
 ## Testar no navegador
 `npm start` → **w** → `/inicio`, `/novo-treino`, `/montar-treino?nome=Teste&modelo=full-body-a`, `/adicionar-exercicios`, `/novo-exercicio`, `/treino/w1`, `/alunos` ou o fluxo inteiro: Início › Criar novo › Nova prescrição de treino › … › Enviar treino (ou os botões "Abrir tela…" no topo da gallery).

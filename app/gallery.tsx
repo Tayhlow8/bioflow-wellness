@@ -687,6 +687,7 @@ export default function GalleryScreen() {
         <View style={{ gap: spacing[12] }}>
           <Text style={sectionTitle}>VideoUploadArea</Text>
           <VideoUploadArea onPress={() => setLastPressed('VideoUploadArea')} />
+          <VideoUploadArea hasVideo onPress={() => setLastPressed('VideoUploadArea · com vídeo')} />
         </View>
 
         {/* StudentCard */}

@@ -86,6 +86,13 @@ export function addDraftExercises(items: readonly WorkoutExercise[]) {
   emit();
 }
 
+/** Changes one exercise of the draft (Editar séries e reps); only this workout, not the library. */
+export function updateDraftExercise(id: string, changes: Partial<Omit<WorkoutExercise, 'id'>>) {
+  if (!draft) return;
+  draft = { ...draft, exercises: draft.exercises.map((e) => (e.id === id ? { ...e, ...changes } : e)) };
+  emit();
+}
+
 /** Drops the draft once the workout was sent. */
 export function clearWorkoutDraft() {
   draft = null;

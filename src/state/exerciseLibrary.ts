@@ -23,10 +23,10 @@ export function useExerciseLibrary(): readonly WorkoutExercise[] {
   return useSyncExternalStore(subscribe, getExerciseLibrary, getExerciseLibrary);
 }
 
-/** The library exercise with this name, ignoring case and accents. */
-export function findLibraryExerciseByName(name: string): WorkoutExercise | undefined {
+/** The library exercise with this name, ignoring case and accents (and the one being edited, `exceptId`). */
+export function findLibraryExerciseByName(name: string, exceptId?: string): WorkoutExercise | undefined {
   const key = normalizeText(name);
-  return key ? library.find((e) => normalizeText(e.title) === key) : undefined;
+  return key ? library.find((e) => e.id !== exceptId && normalizeText(e.title) === key) : undefined;
 }
 
 function uniqueId(title: string): string {
@@ -42,6 +42,14 @@ export function addLibraryExercise(exercise: Omit<WorkoutExercise, 'id'>): Worko
   library = [...library, created].sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'));
   listeners.forEach((listener) => listener());
   return created;
+}
+
+/** Changes a library exercise (Editar exercício). Workouts already built keep their own copy. */
+export function updateLibraryExercise(id: string, changes: Partial<Omit<WorkoutExercise, 'id'>>) {
+  library = library
+    .map((e) => (e.id === id ? { ...e, ...changes } : e))
+    .sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'));
+  listeners.forEach((listener) => listener());
 }
 
 /** Takes an exercise out of the library. Workouts that already use it keep their own copy. */

@@ -101,20 +101,20 @@ export const SAMPLE_TEMPLATE_EXERCISES: Readonly<Record<string, readonly Workout
 
 /** The trainer's exercise library (Adicionar exercícios). Sample data until Supabase. */
 export const SAMPLE_LIBRARY: readonly WorkoutExercise[] = [
-  { id: 'abdominal-supra', title: 'Abdominal Supra', sets: 3, reps: 15, hasVideo: true },
-  { id: 'agachamento-livre', title: 'Agachamento Livre', sets: 4, reps: 8, hasVideo: true },
-  { id: 'cadeira-extensora', title: 'Cadeira Extensora', sets: 3, reps: 15, hasVideo: true },
-  { id: 'crucifixo', title: 'Crucifixo', sets: 3, reps: 12, hasVideo: true },
-  { id: 'desenvolvimento', title: 'Desenvolvimento', sets: 4, reps: 10, hasVideo: true },
-  { id: 'elevacao-lateral', title: 'Elevação Lateral', sets: 3, reps: 15, hasVideo: true },
-  { id: 'leg-press', title: 'Leg Press', sets: 4, reps: 12, hasVideo: true },
-  { id: 'mesa-flexora', title: 'Mesa Flexora', sets: 3, reps: 12, hasVideo: false },
-  { id: 'puxada-frontal', title: 'Puxada Frontal', sets: 4, reps: 10, hasVideo: true },
-  { id: 'remada-curvada', title: 'Remada Curvada', sets: 4, reps: 10, hasVideo: true },
-  { id: 'rosca-direta', title: 'Rosca Direta', sets: 3, reps: 12, hasVideo: true },
-  { id: 'supino-inclinado', title: 'Supino Inclinado', sets: 4, reps: 10, hasVideo: true },
-  { id: 'supino-reto', title: 'Supino Reto', sets: 4, reps: 10, hasVideo: true },
-  { id: 'triceps-corda', title: 'Tríceps Corda', sets: 3, reps: 12, hasVideo: true },
+  { id: 'abdominal-supra', title: 'Abdominal Supra', sets: 3, reps: 15, hasVideo: true, muscleGroup: 'Core' },
+  { id: 'agachamento-livre', title: 'Agachamento Livre', sets: 4, reps: 8, hasVideo: true, muscleGroup: 'Pernas' },
+  { id: 'cadeira-extensora', title: 'Cadeira Extensora', sets: 3, reps: 15, hasVideo: true, muscleGroup: 'Pernas' },
+  { id: 'crucifixo', title: 'Crucifixo', sets: 3, reps: 12, hasVideo: true, muscleGroup: 'Peito' },
+  { id: 'desenvolvimento', title: 'Desenvolvimento', sets: 4, reps: 10, hasVideo: true, muscleGroup: 'Ombros' },
+  { id: 'elevacao-lateral', title: 'Elevação Lateral', sets: 3, reps: 15, hasVideo: true, muscleGroup: 'Ombros' },
+  { id: 'leg-press', title: 'Leg Press', sets: 4, reps: 12, hasVideo: true, muscleGroup: 'Pernas' },
+  { id: 'mesa-flexora', title: 'Mesa Flexora', sets: 3, reps: 12, hasVideo: false, muscleGroup: 'Pernas' },
+  { id: 'puxada-frontal', title: 'Puxada Frontal', sets: 4, reps: 10, hasVideo: true, muscleGroup: 'Costas' },
+  { id: 'remada-curvada', title: 'Remada Curvada', sets: 4, reps: 10, hasVideo: true, muscleGroup: 'Costas' },
+  { id: 'rosca-direta', title: 'Rosca Direta', sets: 3, reps: 12, hasVideo: true, muscleGroup: 'Braços' },
+  { id: 'supino-inclinado', title: 'Supino Inclinado', sets: 4, reps: 10, hasVideo: true, muscleGroup: 'Peito' },
+  { id: 'supino-reto', title: 'Supino Reto', sets: 4, reps: 10, hasVideo: true, muscleGroup: 'Peito' },
+  { id: 'triceps-corda', title: 'Tríceps Corda', sets: 3, reps: 12, hasVideo: true, muscleGroup: 'Braços' },
 ];
 
 export type WorkoutDetail = WorkoutListItem & {
