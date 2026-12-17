@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { SAMPLE_LIBRARY, type WorkoutExercise } from '@/data/sampleTrainer';
 import { normalizeText } from '@/data/text';
 
-// The trainer's exercise library (Adicionar exercícios, Novo Exercício).
+// The trainer's exercise library (Biblioteca tab, Adicionar exercícios, Novo Exercício).
 // Starts from the sample library and lives in memory only until it is saved to Supabase.
 
 let library: readonly WorkoutExercise[] = SAMPLE_LIBRARY;
@@ -42,4 +42,10 @@ export function addLibraryExercise(exercise: Omit<WorkoutExercise, 'id'>): Worko
   library = [...library, created].sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'));
   listeners.forEach((listener) => listener());
   return created;
+}
+
+/** Takes an exercise out of the library. Workouts that already use it keep their own copy. */
+export function removeLibraryExercise(id: string) {
+  library = library.filter((e) => e.id !== id);
+  listeners.forEach((listener) => listener());
 }

@@ -92,7 +92,7 @@ const CONFIRMATIONS = {
     message: '“Força Upper Body” foi enviado para Ana e Bruno. Eles já podem treinar — inclusive offline.',
     statusTitle: 'Entregue no app',
     statusDetail: '2 alunos notificados · disponível offline',
-    primary: 'Ver na Biblioteca',
+    primary: 'Ver treino',
     secondary: 'Acompanhar progresso',
   },
   Dieta: {
@@ -199,6 +199,7 @@ export default function GalleryScreen() {
           />
           <Button label="Abrir tela Novo Exercício" variant="secondary" size="medium" onPress={() => router.push('/novo-exercicio')} />
           <Button label="Abrir tela Alunos (S5)" variant="secondary" size="medium" onPress={() => router.push('/alunos')} />
+          <Button label="Abrir tela Biblioteca" variant="secondary" size="medium" onPress={() => router.push('/biblioteca')} />
           <Button
             label="Abrir tela Enviar Treino"
             variant="secondary"

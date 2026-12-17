@@ -246,5 +246,14 @@ const { colors, spacing, radius, typography } = useTheme();
 - **List Group no Figma** (Enviar Treino e menu do exercício): a borda não conta mais no layout, como no código (2 linhas = 97px).
 - **Detalhe do Treino**: o terceiro avatar do card de alunos era "CD" (Carla, que está pendente) e virou "DR" (Diego).
 
+## Aba Biblioteca (17/12/2026)
+- **Tela nova no Figma: "Treinador · Biblioteca"** (877:2791). A "Biblioteca (vazia)" (751:1998) é, na verdade, o estado vazio do Adicionar exercícios.
+- A Biblioteca guarda **só os exercícios gravados**; os treinos ficam no Início (Meus Treinos). Por isso o "Ver na Biblioteca" da Confirmação Tipo=Treino virou **"Ver treino"** (abre o Detalhe do treino enviado). A Confirmação de Dieta continua com "Ver na Biblioteca".
+- Estrutura igual à S5: Root Header + linha, **"Novo exercício"** (Button Large Primary com +) no topo, busca (Text Input Medium), chips **Todos / Com vídeo / Sem vídeo**, "SUA BIBLIOTECA" com a contagem e a lista de **ExerciseRow Ação=Menu** (⋯).
+- **Menu do exercício** (877:3174): Editar exercício · Gravar vídeo (**"Regravar vídeo"** quando o exercício já tem vídeo) · **Remover da biblioteca** (destrutiva). Remover tira só da biblioteca; os treinos que já usam o exercício ficam iguais.
+- Biblioteca vazia: Empty State (haltere) "Sua biblioteca está vazia" + "Novo exercício".
+- **Novo Exercício aberto pela Biblioteca**: não há treino em montagem, então o rodapé tem um botão só, "Salvar na biblioteca" (Bottom Bar Um). No Figma o Novo Exercício só tem o rodapé com dois botões.
+- Protótipo: as abas Início ↔ Biblioteca ↔ Alunos agora navegam entre as três telas; "Novo exercício" → Novo Exercício; ⋯ do primeiro exercício → menu; "Ver treino" → Detalhe do Treino.
+
 ## Pendência conhecida
 - **42% dos textos das telas (318 de 751) não usam text style** e têm fonte/tamanho fixos — os mais comuns: DM Sans SemiBold 14 (92×), Barlow Condensed Bold 16 (53×), DM Sans SemiBold 10/15/12. Ao implementar, **mapeie para o style mais próximo e sinalize** em vez de criar tamanho novo no código; o ideal é criar/aplicar os styles que faltam no Figma.

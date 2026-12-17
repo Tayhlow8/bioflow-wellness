@@ -4,7 +4,7 @@ import { useWorkout } from '@/state/workouts';
 
 // Figma: "Treinador · Treino Enviado" (714:1656, Confirmação Tipo=Treino). Opened by Enviar Treino
 // after the workout was sent, on top of the tabs (the prescription flow is already closed).
-// "Ver na Biblioteca" opens the Biblioteca tab; "Acompanhar progresso" is not built yet.
+// "Ver treino" opens the Detalhe do Treino of the workout just sent; "Acompanhar progresso" is not built yet.
 
 const firstName = (name: string) => name.split(' ')[0] ?? name;
 
@@ -44,7 +44,10 @@ export default function WorkoutSentScreen() {
           : `${n} ${n === 1 ? 'aluno notificado' : 'alunos notificados'}`,
         isOffline ? 'disponível offline' : 'só online',
       ].join(' · ')}
-      primaryAction={{ label: 'Ver na Biblioteca', onPress: () => leave(() => router.navigate('/biblioteca')) }}
+      primaryAction={{
+        label: 'Ver treino',
+        onPress: () => leave(() => router.push({ pathname: '/treino/[id]', params: { id: id ?? '' } })),
+      }}
       secondaryAction={{
         label: 'Acompanhar progresso',
         onPress: () => router.push({ pathname: '/em-breve', params: { titulo: 'Acompanhar progresso' } }),

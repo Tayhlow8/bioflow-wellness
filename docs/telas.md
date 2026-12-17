@@ -19,7 +19,7 @@ app/
   (treinador)/           abas do treinador (Nav Bar só aqui, regra do projeto)
     _layout.tsx          Tabs com a NavBar do DS como barra de abas
     inicio.tsx           /inicio — S4 Meus Treinos (pronta)
-    biblioteca.tsx       /biblioteca — provisória
+    biblioteca.tsx       /biblioteca — Biblioteca de exercícios (pronta)
     alunos.tsx           /alunos — S5 Alunos (pronta)
     gestao.tsx           /gestao — provisória
 ```
@@ -96,9 +96,15 @@ app/
 - Componentes: Header (voltar), SummaryCard, FormSection + ListGroup com 2 ListRow Toggle, FormSection "ENVIAR PARA" com TextInput (busca), StudentCard com `selection`, Button Secondary "Convidar novo aluno", BottomBar com "Enviar para N alunos" e "Agendar para depois".
 - Lista só alunos ativos. Treino que já existe começa com os alunos dele marcados (eles recebem a versão nova).
 - Enviar publica o treino em `src/state/workouts.ts` (novo entra no topo da S4; o editado é atualizado e soma os alunos), apaga o rascunho, fecha o fluxo inteiro e abre a confirmação por cima das abas. Voltar da confirmação cai no Início.
-- Confirmação: mensagem com os primeiros nomes ("Ana e Bruno", "Ana, Bruno e mais 1") e o status conforme as chaves (notificados ou não, offline ou só online). "Ver na Biblioteca" abre a aba Biblioteca (ainda provisória); "Acompanhar progresso", "Agendar para depois" e "Convidar novo aluno" abrem `/em-breve`.
+- Confirmação: mensagem com os primeiros nomes ("Ana e Bruno", "Ana, Bruno e mais 1") e o status conforme as chaves (notificados ou não, offline ou só online). "Ver treino" abre o Detalhe do treino enviado; "Acompanhar progresso", "Agendar para depois" e "Convidar novo aluno" abrem `/em-breve`.
 - Duração de treino novo: estimativa de ~40 s por série + descanso (60 s quando não tem), arredondada a 5 min (`estimateDurationMinutes`).
 - Ainda não tem: agendar envio, convite, envio de verdade (Supabase + notificação).
+
+## Biblioteca (/biblioteca) — 17/12/2026
+- Figma: "Treinador · Biblioteca" (877:2791) e "Treinador · Biblioteca · menu do exercício" (877:3174). Aba Biblioteca do treinador: só os exercícios gravados.
+- Componentes: RootHeader, Button (Large, plus, "Novo exercício"), TextInput (busca), SlotChip ×3 (Todos / Com vídeo / Sem vídeo), FormSection "SUA BIBLIOTECA" com a contagem, ExerciseRow com ⋯, HintBanner (filtro ou busca sem resultado), EmptyState (biblioteca vazia), BottomSheet com ListRow Ação (`src/screens/LibraryExerciseMenuSheet.tsx`).
+- Menu ⋯: "Editar exercício" e "Gravar vídeo" / "Regravar vídeo" abrem `/em-breve`; "Remover da biblioteca" tira o exercício de `src/state/exerciseLibrary.ts` (os treinos que já usam ficam iguais).
+- "Novo exercício" abre `/novo-exercicio?origem=biblioteca`: só o botão "Salvar na biblioteca", que salva e volta para a aba.
 
 ## Testar no navegador
 `npm start` → **w** → `/inicio`, `/novo-treino`, `/montar-treino?nome=Teste&modelo=full-body-a`, `/adicionar-exercicios`, `/novo-exercicio`, `/treino/w1`, `/alunos` ou o fluxo inteiro: Início › Criar novo › Nova prescrição de treino › … › Enviar treino (ou os botões "Abrir tela…" no topo da gallery).

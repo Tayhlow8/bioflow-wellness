@@ -26,7 +26,9 @@ import { useTheme } from '@/theme';
 
 // Figma: "Treinador · Novo Exercício" (747:1869) and its video menu
 // "Treinador · Novo Exercício · menu do vídeo" (868:2568). Opened by "Criar exercício" in
-// Adicionar exercícios (with `nome` = what was searched, when nothing was found).
+// Adicionar exercícios (with `nome` = what was searched, when nothing was found) and by "Novo exercício"
+// in the Biblioteca tab (`origem=biblioteca`: no workout in progress, so only "Salvar na biblioteca").
+// Figma draws only the two-button footer; the one-button version follows Bottom Bar "Um".
 // Required: a name not yet in the library. The video is optional: without it the exercise is
 // saved as "Sem vídeo" (record later). Recording / picking the video is not built yet.
 
@@ -58,7 +60,8 @@ const VIDEO_OPTIONS: VideoOption[] = [
 
 export default function NewExerciseScreen() {
   const { colors, spacing } = useTheme();
-  const { nome } = useLocalSearchParams<{ nome?: string }>();
+  const { nome, origem } = useLocalSearchParams<{ nome?: string; origem?: string }>();
+  const fromLibrary = origem === 'biblioteca';
   const scrollRef = useRef<ScrollViewInstance>(null);
   // Re-renders when the library changes, so the duplicate check stays current.
   useExerciseLibrary();
@@ -99,7 +102,7 @@ export default function NewExerciseScreen() {
     } else {
       AccessibilityInfo.announceForAccessibility(`${exercise.title} salvo na biblioteca.`);
       if (router.canGoBack()) router.back();
-      else router.replace('/adicionar-exercicios');
+      else router.replace(fromLibrary ? '/biblioteca' : '/adicionar-exercicios');
     }
   };
 
@@ -176,14 +179,20 @@ export default function NewExerciseScreen() {
         </ScrollView>
 
         <BottomBar>
-          <Button label="Adicionar ao treino" fullWidth onPress={() => save('workout')} testID="new-exercise-add" />
-          <Button
-            label="Salvar só na biblioteca"
-            variant="ghost"
-            fullWidth
-            onPress={() => save('library')}
-            testID="new-exercise-save"
-          />
+          {fromLibrary ? (
+            <Button label="Salvar na biblioteca" fullWidth onPress={() => save('library')} testID="new-exercise-save" />
+          ) : (
+            <>
+              <Button label="Adicionar ao treino" fullWidth onPress={() => save('workout')} testID="new-exercise-add" />
+              <Button
+                label="Salvar só na biblioteca"
+                variant="ghost"
+                fullWidth
+                onPress={() => save('library')}
+                testID="new-exercise-save"
+              />
+            </>
+          )}
         </BottomBar>
       </KeyboardAvoidingView>
 
